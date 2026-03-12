@@ -7,5 +7,22 @@
   },
   "repository": "https://github.com/hernanrosido/agent-skills",
   "license": "MIT",
-  "keywords": ["devops", "git", "commit", "readme", "conventional-commits"]
+  "keywords": ["devops", "git", "commit", "readme", "conventional-commits"],
+  "skills": [
+    {
+      "name": "commit-push",
+      "path": "skills/commit-push/SKILL.md",
+      "description": "Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git."
+    },
+    {
+      "name": "update-readme",
+      "path": "skills/update-readme/SKILL.md",
+      "description": "Review and update the README.md file — fix grammar/typos, reword unclear sentences, and create or update the Table of Contents. Use when the README needs editing or when asked to update documentation."
+    },
+    {
+      "name": "tech-spec-builder",
+      "path": "skills/tech-spec-builder/SKILL.md",
+      "description": "Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture."
+    }
+  ]
 }
