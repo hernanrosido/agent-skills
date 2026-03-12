@@ -1,4 +1,4 @@
-# devtools — Claude Code Plugin
+# hernanrosido — Claude Code Plugin
 
 Conventional commit workflows and README maintenance skills for Claude Code.
 
@@ -6,9 +6,9 @@ Conventional commit workflows and README maintenance skills for Claude Code.
 
 | Skill | Description |
 |-------|-------------|
-| `/devtools:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
-| `/devtools:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
-| `/devtools:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
+| `/hernanrosido:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
+| `/hernanrosido:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
+| `/hernanrosido:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
 
 ## Install
 
@@ -16,14 +16,14 @@ Conventional commit workflows and README maintenance skills for Claude Code.
 
 ```bash
 /plugin marketplace add /path/to/devtools
-/plugin install devtools@hernanrosido
+/plugin install hernanrosido@hernanrosido
 ```
 
 ### From GitHub
 
 ```bash
 /plugin marketplace add hernanrosido/agent-skills
-/plugin install devtools@hernanrosido
+/plugin install hernanrosido@hernanrosido
 ```
 
 ### Scopes
@@ -39,7 +39,7 @@ Append `--scope <scope>` to choose where the plugin is installed:
 Example:
 
 ```bash
-/plugin install devtools@hernanrosido --scope project
+/plugin install hernanrosido@hernanrosido --scope project
 ```
 
 ## Test locally
@@ -53,8 +53,8 @@ claude --plugin-dir ./claude-plugins/devtools
 Then invoke skills:
 
 ```
-/devtools:commit-push
-/devtools:update-readme
+/hernanrosido:commit-push
+/hernanrosido:update-readme
 ```
 
 Reload after making changes:
@@ -66,11 +66,11 @@ Reload after making changes:
 ## Uninstall
 
 ```bash
-/plugin uninstall devtools@hernanrosido
+/plugin uninstall hernanrosido@hernanrosido
 ```
 
 Add `--scope <scope>` if you installed to a specific scope:
 
 ```bash
-/plugin uninstall devtools@hernanrosido --scope project
+/plugin uninstall hernanrosido@hernanrosido --scope project
 ```

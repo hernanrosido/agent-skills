@@ -42,9 +42,9 @@ devtools/
 
 | Skill | Description |
 |-------|-------------|
-| `/devtools:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
-| `/devtools:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
-| `/devtools:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
+| `/hernanrosido:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
+| `/hernanrosido:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
+| `/hernanrosido:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
 
 ### Install — Option A: Test locally (development)
 
@@ -57,8 +57,8 @@ claude --plugin-dir ./claude-plugins/devtools
 Then invoke:
 
 ```
-/devtools:commit-push
-/devtools:update-readme
+/hernanrosido:commit-push
+/hernanrosido:update-readme
 ```
 
 ### Install — Option B: Add as a marketplace (local)
@@ -67,14 +67,14 @@ The repo root contains a `marketplace.json`, so you can add the whole repo as a 
 
 ```bash
 /plugin marketplace add /path/to/devtools
-/plugin install devtools@hernanrosido
+/plugin install hernanrosido@hernanrosido
 ```
 
 ### Install — Option C: Add as a marketplace (GitHub)
 
 ```bash
 /plugin marketplace add hernanrosido/agent-skills
-/plugin install devtools@hernanrosido
+/plugin install hernanrosido@hernanrosido
 ```
 
 ### Scopes
@@ -88,7 +88,7 @@ The repo root contains a `marketplace.json`, so you can add the whole repo as a 
 ### Uninstall
 
 ```bash
-/plugin uninstall devtools@hernanrosido
+/plugin uninstall hernanrosido@hernanrosido
 ```
 
 ---
@@ -120,7 +120,7 @@ copilot plugin install hernanrosido/agent-skills --path copilot-plugins/devtools
 ### Uninstall
 
 ```bash
-copilot plugin uninstall devtools
+copilot plugin uninstall hernanrosido
 ```
 
 ---

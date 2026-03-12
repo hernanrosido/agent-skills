@@ -1,4 +1,4 @@
-# devtools — Cursor Plugin
+# hernanrosido — Cursor Plugin
 
 Agentic DevOps Tools — conventional commit workflows, README maintenance, and tech spec generation for Cursor.
 
@@ -14,7 +14,7 @@ Agentic DevOps Tools — conventional commit workflows, README maintenance, and 
 
 ### From the Cursor Marketplace
 
-If published, search for **devtools** in the Cursor plugin marketplace.
+If published, search for **hernanrosido** in the Cursor plugin marketplace.
 
 ### From a local directory
 
@@ -25,7 +25,7 @@ You can load the plugin by pointing Cursor at the plugin directory. See the [Cur
 Add the monorepo as a marketplace, then install:
 
 1. Add marketplace: point to `hernanrosido/agent-skills`
-2. Install the `devtools` plugin from the `cursor-plugins/` directory
+2. Install the `hernanrosido` plugin from the `cursor-plugins/` directory
 
 ## Plugin structure
 

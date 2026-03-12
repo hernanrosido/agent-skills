@@ -1,4 +1,4 @@
-# devtools — GitHub Copilot CLI Plugin
+# hernanrosido — GitHub Copilot CLI Plugin
 
 Agentic DevOps Tools — conventional commit workflows, README maintenance, and tech spec generation for GitHub Copilot CLI.
 
@@ -24,7 +24,7 @@ If this repo is registered as a marketplace:
 
 ```bash
 copilot plugin marketplace add hernanrosido/agent-skills
-copilot plugin install devtools@hernanrosido
+copilot plugin install hernanrosido@hernanrosido
 ```
 
 ### Verify
@@ -53,5 +53,5 @@ copilot-plugins/devtools/
 ## Uninstall
 
 ```bash
-copilot plugin uninstall devtools
+copilot plugin uninstall hernanrosido
 ```

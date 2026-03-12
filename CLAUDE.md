@@ -34,7 +34,7 @@ When adding or modifying a skill, the change must be mirrored across all three p
 claude --plugin-dir ./claude-plugins/devtools
 ```
 
-Then invoke skills with `/devtools:<skill-name>` (e.g. `/devtools:commit-push`).
+Then invoke skills with `/hernanrosido:<skill-name>` (e.g. `/hernanrosido:commit-push`).
 
 ## Commit style
 
