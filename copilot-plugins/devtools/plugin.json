@@ -1,0 +1,11 @@
+{
+  "name": "devtools",
+  "description": "Agentic DevOps Tools — conventional commit workflows, README maintenance, and tech spec generation for GitHub Copilot CLI",
+  "version": "1.0.0",
+  "author": {
+    "name": "hernanrosido"
+  },
+  "repository": "https://github.com/hernanrosido/agent-skills",
+  "license": "MIT",
+  "keywords": ["devops", "git", "commit", "readme", "conventional-commits", "tech-spec"]
+}
