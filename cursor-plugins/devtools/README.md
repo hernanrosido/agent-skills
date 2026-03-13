@@ -49,12 +49,12 @@ Cursor does not have a built-in "load from local directory" option, but you can 
 
    ```bash
    mkdir -p ~/.cursor/plugins
-   cp -r devtools/cursor-plugins/devtools ~/.cursor/plugins/hernanrosido
+   cp -r devtools/cursor-plugins/devtools ~/.cursor/plugins/devtools
    ```
 
 3. **Restart Cursor** (a full restart, not just Reload Window) for the plugin to be loaded.
 
-4. Verify the plugin is active by typing `/hernanrosido:` in the Cursor chat — the available skills should appear.
+4. Verify the plugin is active by typing `/devtools:` in the Cursor chat — the available skills should appear.
 
 
 ## Uninstall
@@ -66,7 +66,7 @@ An admin can remove the plugin from **Dashboard → Settings → Plugins**.
 ### Manual install
 
 ```bash
-rm -rf ~/.cursor/plugins/hernanrosido
+rm -rf ~/.cursor/plugins/devtools
 ```
 
 Restart Cursor for the change to take effect.

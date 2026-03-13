@@ -26,4 +26,4 @@ Review the README.md file and apply the following changes:
 
 ## Final action
 
-Once edits are complete, invoke `/hernanrosido:commit-push` to commit the changes with a suitable commit message.
+Once edits are complete, invoke `/devtools:commit-push` to commit the changes with a suitable commit message.

@@ -32,7 +32,7 @@ copilot-plugins/devtools/
 
 ```bash
 copilot plugin marketplace add hernanrosido/agent-skills
-copilot plugin install hernanrosido@hernanrosido
+copilot plugin install devtools@hernanrosido
 ```
 
 ### Verify
@@ -94,7 +94,7 @@ This places the skill files under `~/.copilot/skills/`, making them available as
 ### Marketplace install
 
 ```bash
-copilot plugin uninstall hernanrosido
+copilot plugin uninstall devtools
 ```
 
 ### Manual install (VS Code)

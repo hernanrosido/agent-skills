@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "hernanrosido",
+      "name": "devtools",
       "source": "./claude-plugins/devtools",
       "description": "Conventional commit workflows and README maintenance skills",
       "version": "1.0.0",
