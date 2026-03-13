@@ -90,3 +90,8 @@ copilot plugin uninstall hernanrosido
 ```bash
 rm -rf ~/.copilot/skills/commit-push ~/.copilot/skills/update-readme ~/.copilot/skills/tech-spec-builder
 ```
+
+## References
+
+- [Copilot CLI — Creating Plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating)
+- [Copilot CLI — Plugin Reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)

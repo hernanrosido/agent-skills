@@ -70,3 +70,8 @@ rm -rf ~/.cursor/plugins/hernanrosido
 ```
 
 Restart Cursor for the change to take effect.
+
+## References
+
+- [Cursor Plugin Reference](https://cursor.com/docs/reference/plugins)
+- [Cursor Plugin Template](https://github.com/cursor/plugin-template)

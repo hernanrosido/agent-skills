@@ -89,3 +89,11 @@ Add `--scope <scope>` if you installed to a specific scope:
 ```bash
 /plugin uninstall hernanrosido@hernanrosido --scope project
 ```
+
+## References
+
+- [Claude Code Plugins — Create](https://code.claude.com/docs/en/plugins)
+- [Claude Code Plugins — Reference](https://code.claude.com/docs/en/plugins-reference)
+- [Claude Code Plugins — Discover & Install](https://code.claude.com/docs/en/discover-plugins)
+- [Claude Code Plugin Marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)
+- [Claude Code Skills](https://code.claude.com/docs/en/skills)
