@@ -57,21 +57,33 @@ copilot plugin install ./copilot-plugins/devtools
 
 Copilot CLI plugins are not directly available in regular VS Code Copilot Chat sessions. To use the skills in VS Code, copy them into your local Copilot configuration:
 
-1. Clone this repository (or download the `cursor-plugins/devtools/` directory):
+1. Set the scope: User or Project (your repo), pick one of these:
+
+   ```bash
+   #User Scope
+   copilot_scope=~/.copilot
+   ```
+
+   ```bash
+   #Project scope
+   repo_path=<your-repo-path>
+   copilot_scope=$repo_path/.github
+   ```
+2. Clone this repository (or download the `copilot-plugins/devtools/` directory):
 
    ```bash
    git clone https://github.com/hernanrosido/agent-skills.git
    ```
 
-2. Copy the plugin into Copilot's local skill's  directory:
+3. Copy the plugin into Copilot's skill's directory:
 
    ```bash
-   mkdir -p ~/.copilot/skilss
-   cp -rf devtools/copilot-plugins/devtools/skills ~/.copilot
+   mkdir -p ~/.copilot/skills
+   cp -rf devtools/copilot-plugins/devtools/skills $copilot_scope$
 
    ```
 
-3. Verify the plugin is active by typing `/commit-push` in the VSC chat — the available skills should appear.
+4. Verify the plugin is active by typing `/commit-push` in the VS Code chat — the available skills should appear.
 
 
 This places the skill files under `~/.copilot/skills/`, making them available as reusable prompts in VS Code Copilot Chat.
@@ -88,7 +100,7 @@ copilot plugin uninstall hernanrosido
 ### Manual install (VS Code)
 
 ```bash
-rm -rf ~/.copilot/skills/commit-push ~/.copilot/skills/update-readme ~/.copilot/skills/tech-spec-builder
+rm -rf $copilot_scope$/.copilot/skills/commit-push $copilot_scope/.copilot/skills/update-readme $copilot_scope/.copilot/skills/tech-spec-builder
 ```
 
 ## References
