@@ -1,6 +1,6 @@
 ---
 name: commit-push
-description: p-Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git.
+description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push or save changes to git.
 disable-model-invocation: false
 user-invokable: true
 allowed-tools: Bash
