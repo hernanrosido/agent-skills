@@ -1,6 +1,21 @@
-# hernanrosido — Cursor Plugin
+# Cursor Plugin
 
-Agentic DevOps Tools — conventional commit workflows, README maintenance, and tech spec generation for Cursor.
+Agentic DevOps Tools:
+ * Conventional Commit workflows.
+ * README maintenance.
+ * Technical spececification generation.
+
+## Plugin structure
+
+```
+cursor-plugins/devtools/
+├── .cursor-plugin/
+│   └── plugin.json
+└── skills/
+    ├── commit-push/SKILL.md
+    ├── update-readme/SKILL.md
+    └── tech-spec-builder/SKILL.md
+```
 
 ## Skills
 
@@ -11,10 +26,6 @@ Agentic DevOps Tools — conventional commit workflows, README maintenance, and 
 | `tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
 
 ## Install
-
-### From the Cursor Marketplace
-
-Search for **hernanrosido** in the Cursor plugin marketplace, or run `/add-plugin` in the Cursor chat and browse for it.
 
 ### From a team marketplace (Teams / Enterprise)
 
@@ -45,27 +56,17 @@ Cursor does not have a built-in "load from local directory" option, but you can 
 
 4. Verify the plugin is active by typing `/hernanrosido:` in the Cursor chat — the available skills should appear.
 
-> **Note:** This method requires re-copying files after each update. For active development, consider using the Claude Code CLI with `--plugin-dir` for faster iteration (see [Local development](#local-development) below).
 
-### Local development
+## Uninstall
 
-For developing and testing plugin changes without publishing:
+### Team marketplace install
+
+An admin can remove the plugin from **Dashboard → Settings → Plugins**.
+
+### Manual install
 
 ```bash
-# Using Claude Code CLI (fastest iteration cycle)
-claude --plugin-dir ./cursor-plugins/devtools
+rm -rf ~/.cursor/plugins/hernanrosido
 ```
 
-Then invoke skills with `/hernanrosido:<skill-name>` (e.g., `/hernanrosido:commit-push`).
-
-## Plugin structure
-
-```
-cursor-plugins/devtools/
-├── .cursor-plugin/
-│   └── plugin.json
-└── skills/
-    ├── commit-push/SKILL.md
-    ├── update-readme/SKILL.md
-    └── tech-spec-builder/SKILL.md
-```
+Restart Cursor for the change to take effect.

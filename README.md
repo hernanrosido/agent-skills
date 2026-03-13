@@ -1,6 +1,27 @@
 # devtools
 
-Agentic DevOps Tools — a plugin monorepo providing prompt-based skills for **Claude Code**, **GitHub Copilot**, and **Cursor**.
+## Overview
+
+Agentic DevOps Tools — a prompt-only plugin monorepo providing reusable skills for **Claude Code**, **GitHub Copilot**, and **Cursor**. Each plugin includes three core skills: conventional commits with hyper-summarized messages, README review and TOC generation, and functional spec generation with Mermaid diagrams. All three platform plugins share the same skill set.
+
+## Table of Contents
+
+- [Repository structure](#repository-structure)
+- [Claude Code](#claude-code)
+  - [Skills](#skills)
+  - [Install — Option A: Test locally (development)](#install--option-a-test-locally-development)
+  - [Install — Option B: Add as a marketplace (local)](#install--option-b-add-as-a-marketplace-local)
+  - [Install — Option C: Add as a marketplace (GitHub)](#install--option-c-add-as-a-marketplace-github)
+  - [Scopes](#scopes)
+  - [Uninstall](#uninstall)
+- [GitHub Copilot](#github-copilot)
+  - [Skills](#skills-1)
+  - [Install](#install)
+  - [Uninstall](#uninstall-1)
+- [Cursor](#cursor)
+  - [Skills](#skills-2)
+  - [Install](#install-1)
+- [References](#references)
 
 ## Repository structure
 

@@ -1,6 +1,21 @@
-# hernanrosido — GitHub Copilot CLI Plugin
+# GitHub Copilot CLI Plugin
 
-Agentic DevOps Tools — conventional commit workflows, README maintenance, and tech spec generation for GitHub Copilot CLI.
+Agentic DevOps Tools:
+ * Conventional Commit workflows.
+ * README maintenance.
+ * Technical spececification generation.
+
+## Plugin structure
+
+```
+copilot-plugins/devtools/
+├── plugin.json                          # Plugin manifest (at root)
+└── skills/
+    ├── commit-push/SKILL.md
+    ├── update-readme/SKILL.md
+    └── tech-spec-builder/SKILL.md
+```
+
 
 ## Skills
 
@@ -12,15 +27,8 @@ Agentic DevOps Tools — conventional commit workflows, README maintenance, and 
 
 ## Install
 
-### From a local directory
+### From this GitHub marketplace
 
-```bash
-copilot plugin install ./copilot-plugins/devtools
-```
-
-### From a GitHub marketplace
-
-If this repo is registered as a marketplace:
 
 ```bash
 copilot plugin marketplace add hernanrosido/agent-skills
@@ -39,19 +47,46 @@ In an interactive session:
 /skills list
 ```
 
-## Plugin structure
+### Manual install (local directory)
 
+```bash
+copilot plugin install ./copilot-plugins/devtools
 ```
-copilot-plugins/devtools/
-├── plugin.json                          # Plugin manifest (at root)
-└── skills/
-    ├── commit-push/SKILL.md
-    ├── update-readme/SKILL.md
-    └── tech-spec-builder/SKILL.md
-```
+
+## Using in VS Code Copilot Chat
+
+Copilot CLI plugins are not directly available in regular VS Code Copilot Chat sessions. To use the skills in VS Code, copy them into your local Copilot configuration:
+
+1. Clone this repository (or download the `cursor-plugins/devtools/` directory):
+
+   ```bash
+   git clone https://github.com/hernanrosido/agent-skills.git
+   ```
+
+2. Copy the plugin into Copilot's local skill's  directory:
+
+   ```bash
+   mkdir -p ~/.copilot/skilss
+   cp -rf devtools/copilot-plugins/devtools/skills ~/.copilot
+
+   ```
+
+3. Verify the plugin is active by typing `/commit-push` in the VSC chat — the available skills should appear.
+
+
+This places the skill files under `~/.copilot/skills/`, making them available as reusable prompts in VS Code Copilot Chat.
+
 
 ## Uninstall
 
+### Marketplace install
+
 ```bash
 copilot plugin uninstall hernanrosido
+```
+
+### Manual install (VS Code)
+
+```bash
+rm -rf ~/.copilot/skills/commit-push ~/.copilot/skills/update-readme ~/.copilot/skills/tech-spec-builder
 ```

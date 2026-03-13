@@ -1,6 +1,21 @@
-# hernanrosido — Claude Code Plugin
+# Claude Code Plugin
 
-Conventional commit workflows and README maintenance skills for Claude Code.
+Agentic DevOps Tools:
+ * Conventional Commit workflows.
+ * README maintenance.
+ * Technical spececification generation.
+
+## Plugin structure
+
+```
+claude-plugins/devtools/
+├── .claude-plugin/
+│   └── plugin.json
+└── skills/
+    ├── commit-push/SKILL.md
+    ├── update-readme/SKILL.md
+    └── tech-spec-builder/SKILL.md
+```
 
 ## Skills
 
@@ -12,14 +27,7 @@ Conventional commit workflows and README maintenance skills for Claude Code.
 
 ## Install
 
-### From a local marketplace
-
-```bash
-/plugin marketplace add /path/to/devtools
-/plugin install hernanrosido@hernanrosido
-```
-
-### From GitHub
+### From this GitHub marketplace
 
 ```bash
 /plugin marketplace add hernanrosido/agent-skills
@@ -40,6 +48,13 @@ Example:
 
 ```bash
 /plugin install hernanrosido@hernanrosido --scope project
+```
+
+### Manual install (local directory)
+
+```bash
+/plugin marketplace add /path/to/devtools
+/plugin install hernanrosido@hernanrosido
 ```
 
 ## Test locally
