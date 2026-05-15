@@ -22,7 +22,7 @@ The root `.claude-plugin/marketplace.json` is the Claude Code marketplace catalo
 |-------|--------------------------|
 | `commit-push` | `skills/commit-push/SKILL.md` |
 | `update-readme` | `skills/update-readme/SKILL.md` |
-| `tech-spec-builder` | `skills/tech-spec-builder/SKILL.md` |
+| `tech-spec-builder` | `skills/tech-spec-builder/SKILL.md` || `release-notes-generator` | `skills/release-notes-generator/SKILL.md` || `release-notes-generator` | `skills/release-notes-generator/SKILL.md` |
 
 ### Key convention
 

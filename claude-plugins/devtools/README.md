@@ -4,6 +4,7 @@ Agentic DevOps Tools:
  * Conventional Commit workflows.
  * README maintenance.
  * Technical spececification generation.
+ * Release notes generation.
 
 ## Plugin structure
 
@@ -14,7 +15,8 @@ claude-plugins/devtools/
 └── skills/
     ├── commit-push/SKILL.md
     ├── update-readme/SKILL.md
-    └── tech-spec-builder/SKILL.md
+    ├── tech-spec-builder/SKILL.md
+    └── release-notes-generator/SKILL.md
 ```
 
 ## Skills
@@ -24,6 +26,7 @@ claude-plugins/devtools/
 | `/devtools:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
 | `/devtools:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
 | `/devtools:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
+| `/devtools:release-notes-generator` | Generate a release notes document from PR commit history |
 
 ## Install
 

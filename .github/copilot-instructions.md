@@ -14,6 +14,7 @@
   - commit-push
   - update-readme
   - tech-spec-builder
+  - release-notes-generator
 - Manifest locations differ by platform:
   - Claude: claude-plugins/devtools/.claude-plugin/plugin.json
   - Copilot CLI: copilot-plugins/devtools/plugin.json
