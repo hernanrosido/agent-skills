@@ -177,7 +177,21 @@ python3 -c "import diagrams" 2>/dev/null && echo "diagrams OK" || echo "MISSING:
 which dot >/dev/null 2>&1 && echo "graphviz OK" || echo "MISSING: apt install graphviz  # macOS: brew install graphviz"
 ```
 
-If either dependency is missing, tell the user the install command and stop. Do not attempt to run the script.
+If `diagrams` is missing:
+- Ask the user for confirmation before installing dependencies.
+- Install Python dependencies in the active virtual environment only (never system-wide), for example:
+
+```bash
+python3 -m pip install diagrams
+```
+
+- Re-run the dependency check after installation.
+
+If `graphviz` (`dot`) is missing:
+- Ask the user for confirmation before installing it with the appropriate system package manager (`apt` on Linux, `brew` on macOS).
+- Continue only after installation succeeds.
+
+Do not silently stop when dependencies are missing. Always ask for confirmation and proceed with installation when approved.
 
 ### 6. Run the Script
 
