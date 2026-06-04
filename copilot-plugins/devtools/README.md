@@ -92,7 +92,13 @@ Copilot CLI plugins are not directly available in regular VS Code Copilot Chat s
    cp -rf "$tmp_dir/devtools/copilot-plugins/devtools/skills/." "$copilot_scope/skills/"
    ```
 
-4. Verify the plugin is active by typing `/commit-push` in the VS Code chat — the available skills should appear.
+4. Clean up the temporary directory:
+
+   ```bash
+   rm -rf "$tmp_dir"
+   ```
+
+5. Verify the plugin is active by typing `/commit-push` in the VS Code chat — the available skills should appear.
 
 
 This places the skill files under `~/.copilot/skills/`, making them available as reusable prompts in VS Code Copilot Chat.
