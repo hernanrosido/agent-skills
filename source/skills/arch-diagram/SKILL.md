@@ -12,6 +12,18 @@ If omitted, save to `img/` at the repository root and use the user's conversatio
 
 ## Workflow
 
+### 0. Default Output Contract (Simple Infra Mode)
+
+Unless the user explicitly asks for detailed or expanded coverage, start in **simple infra mode**.
+
+Simple infra mode hard limits:
+- Maximum 10 nodes
+- Maximum 8 edges
+- No secondary/supporting flows (including dashed edges) unless explicitly requested
+- Focus only on first-class infra and delivery elements
+
+If the architecture includes both bootstrap and CI/CD behavior, keep both but simplify each lane to its core entities.
+
 ### 1. Understand the Architecture
 
 Read the user's description carefully. If it refers to existing code or is vague, explore the codebase to gather enough detail about:
@@ -19,6 +31,12 @@ Read the user's description carefully. If it refers to existing code or is vague
 - Data flow and dependencies
 - Logical groupings (clusters / sub-systems)
 - Cloud provider(s) in use (AWS, Azure, GCP, on-prem)
+
+When bootstrap/setup activity and recurring automation are both present, explicitly classify each component as:
+- One-time bootstrap/setup ownership
+- Recurring CI/CD or runtime flow
+
+Do not let recurring automation appear to create bootstrap-owned identity or foundational resources unless the user explicitly states that behavior.
 
 ### 2. Map to `diagrams` Icons
 
@@ -50,6 +68,13 @@ diagrams.onprem.vcs        — Github, Gitlab
 diagrams.onprem.compute    — Server
 ```
 
+Do not use text-only placeholders for first-class operational nodes. Use icon-backed nodes for at least:
+- Bootstrap/setup operation
+- Deploy workflow/action runner
+- Identity/security principal
+- State/backend storage
+- Core platform resources
+
 ### 3. Write the Python Script
 
 **Output directory**: `img/` at the repo root by default; use the path from {{ARGUMENTS}} or the user's message if specified. Create the directory if it does not exist.
@@ -79,19 +104,19 @@ with Diagram(
     filename=OUT,
     outformat="png",
     graph_attr={
-    "fontsize": "22",
+        "fontsize": "16",
         "pad": "0.75",
-    "ranksep": "1.3",
-    "nodesep": "0.9",
+        "ranksep": "2.0",
+        "nodesep": "0.5",
         "size": "16,9",
-    "ratio": "compress",
-    "dpi": "150",
+        "ratio": "fill",
+        "dpi": "120",
         "label": "Powered by Hernan Rosido Tech",
         "labelloc": "b",
         "labeljust": "r",
     },
-  node_attr={"fontsize": "15"},
-  edge_attr={"fontsize": "12"},
+    node_attr={"fontsize": "10"},
+    edge_attr={"fontsize": "9"},
     show=False,
     direction="LR",
 ):
@@ -112,37 +137,29 @@ with Diagram(
 - Multi-line node labels use `\n`
 - `constraint="false"` on an edge keeps rank intact when cross-connecting distant nodes
 
-**Readability rules (DO THIS):**
-- DO use explicit readability targets when tuning fonts: graph title around `22`, node text around `15`, edge text around `12`.
-- DO keep `dpi` in the `140-160` range for clarity without excessive canvas growth.
-- DO keep edge labels short (prefer one-word verbs like `deploy`, `state`, `oidc`, `outputs`).
-- DO keep edge labels under `12` characters when possible.
-- DO put detailed wording in node labels, not edge labels.
-- DO collapse repeated infrastructure into one aggregate node when readability drops.
-- DO aggregate when a cluster grows beyond about `8` nodes or when cross-lines start to dominate.
-- DO minimize cross-cluster edges; keep only primary flows first.
-- DO remove non-essential secondary/supporting flows before changing spacing values.
-- DO acknowledge auto-layout limits: `diagrams` uses Graphviz auto-placement and exact coordinates are not guaranteed.
-- DO prefer iterative simplification first, then spacing/font tuning.
+**Lane rules (default when bootstrap + recurring both exist):**
+- Model two explicit lanes/clusters:
+  - One-time setup lane
+  - Recurring deploy/runtime lane
+- Keep ownership boundaries unambiguous.
+- Do not draw edges that imply recurring automation provisions bootstrap-owned identity/resources unless explicitly requested.
 
-**Readability rules (DO NOT DO THIS):**
-- DO NOT rely on long multi-line edge labels to carry core detail.
-- DO NOT keep optional dashed support lines if they create visual noise.
-- DO NOT keep separate nodes for repeated backend/storage details when one summary node communicates the same intent.
-- DO NOT try to micro-tune exact node positions as the primary fix strategy.
+**Simplification pass (required before first output):**
+- Remove non-core relations first (optional observers, tertiary read flows, decorative cross-links)
+- Minimize bends and crossings by reducing edge count before changing spacing
+- Tune spacing only after relation pruning
 
-**Preset guidance (pick one):**
-- Dense diagram preset (many nodes/edges): `size="16,9" to "18,10"`, `ranksep="1.2" to "1.5"`, `nodesep="0.9"`, `ratio="compress"`, `dpi="140" to "160"`.
-- Simple diagram preset (fewer nodes/edges): `size="14,8" to "16,9"`, `ranksep="1.6" to "2.0"`, `nodesep="0.8"`, `ratio="fill"`, `dpi="120" to "140"`.
+### 4. Readability QA Gate (Mandatory)
 
-**Readability pass checklist (run before finalizing):**
-1. Shorten edge labels (prefer one word, keep under 12 chars).
-2. Collapse repeated infra/storage into aggregate nodes.
-3. Remove optional secondary edges, especially cross-cluster dashed lines.
-4. Re-render.
-5. Inspect for overlaps and only then tune spacing/font values.
+Before presenting any revision, verify:
+- No text or icon sits outside cluster boundaries
+- No clipped labels or truncated node text
+- No obvious edge-label overlap
+- Diagram remains legible at default image size
 
-### 4. Ensure the Hook is Set Up
+If any check fails, adjust layout and re-render before delivery.
+
+### 5. Ensure the Hook is Set Up
 
 Check whether `.claude/hooks/build-arch-diagram.py` exists at the project root.
 
@@ -193,7 +210,12 @@ if result.returncode != 0:
 
 Skip this step if the hook entry is already present.
 
-### 5. Verify Dependencies
+Hook robustness guidance:
+- Prefer `${CLAUDE_PROJECT_DIR}` when available.
+- If `${CLAUDE_PROJECT_DIR}` is unavailable in this environment, resolve the hook path from the workspace root.
+- If neither path is resolvable, fail gracefully with a single clear warning and continue without repeated noisy errors.
+
+### 6. Verify Dependencies
 
 Run:
 
@@ -218,7 +240,7 @@ If `graphviz` (`dot`) is missing:
 
 Do not silently stop when dependencies are missing. Always ask for confirmation and proceed with installation when approved.
 
-### 6. Run the Script
+### 7. Run the Script
 
 The PostToolUse hook fires automatically after the Write/Edit that saved the script. On first run (hook not yet active), invoke manually:
 
