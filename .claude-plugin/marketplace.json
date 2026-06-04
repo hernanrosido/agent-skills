@@ -11,7 +11,7 @@
       "name": "devtools",
       "source": "./claude-plugins/devtools",
       "description": "Agentic DevOps Tools and skills",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "keywords": ["devops", "git", "commit", "readme", "conventional-commits"]
     }
   ]
