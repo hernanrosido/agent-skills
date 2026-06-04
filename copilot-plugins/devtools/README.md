@@ -74,21 +74,25 @@ Copilot CLI plugins are not directly available in regular VS Code Copilot Chat s
    ```bash
    copilot_scope=$repo_path/.github
    ```
-3. Clone this repository (or download the `copilot-plugins/devtools/` directory):
+2. Sparse-checkout only the plugin folder from this repository:
 
    ```bash
-   git clone https://github.com/hernanrosido/agent-skills.git
+   tmp_dir=$(mktemp -d)
+   git clone --filter=blob:none --no-checkout https://github.com/hernanrosido/agent-skills.git "$tmp_dir/devtools"
+   cd "$tmp_dir/devtools"
+   git sparse-checkout init --cone
+   git sparse-checkout set copilot-plugins/devtools
+   git checkout main
    ```
 
-4. Copy the plugin into Copilot's skill's directory:
+3. Copy the plugin skills into the Copilot skills directory:
 
    ```bash
-   mkdir -p ~/.copilot/skills
-   cp -rf devtools/copilot-plugins/devtools/skills $copilot_scope
-
+   mkdir -p "$copilot_scope/skills"
+   cp -rf "$tmp_dir/devtools/copilot-plugins/devtools/skills/." "$copilot_scope/skills/"
    ```
 
-5. Verify the plugin is active by typing `/commit-push` in the VS Code chat — the available skills should appear.
+4. Verify the plugin is active by typing `/commit-push` in the VS Code chat — the available skills should appear.
 
 
 This places the skill files under `~/.copilot/skills/`, making them available as reusable prompts in VS Code Copilot Chat.
