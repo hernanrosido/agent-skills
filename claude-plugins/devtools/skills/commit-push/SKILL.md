@@ -98,3 +98,17 @@ For single-line commits:
 ```bash
 git add -A && git commit -m "fix(scope): short description"
 ```
+
+## 4. Confirm
+
+Show the committed changes:
+
+```bash
+git log -1 --stat
+```
+
+## 5. Push to Remote
+
+```bash
+git push origin HEAD
+```

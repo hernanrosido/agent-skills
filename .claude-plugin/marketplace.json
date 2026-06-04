@@ -4,13 +4,13 @@
     "name": "hernanrosido"
   },
   "metadata": {
-    "description": "Agentic DevOps Tools — conventional commit workflows and README maintenance"
+    "description": "Agentic DevOps Tools"
   },
   "plugins": [
     {
       "name": "devtools",
       "source": "./claude-plugins/devtools",
-      "description": "Conventional commit workflows and README maintenance skills",
+      "description": "Agentic DevOps Tools and skills",
       "version": "1.0.0",
       "keywords": ["devops", "git", "commit", "readme", "conventional-commits"]
     }

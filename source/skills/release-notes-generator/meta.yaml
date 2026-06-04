@@ -1,0 +1,25 @@
+platforms:
+  claude:
+    frontmatter:
+      name: release-notes-generator
+      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+      disable-model-invocation: false
+      user-invokable: true
+      argument-hint: "<pr-number-or-branch>"
+      allowed-tools: Bash, Read, Write, Edit
+  copilot:
+    frontmatter:
+      name: release-notes-generator
+      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+  cursor:
+    frontmatter:
+      name: release-notes-generator
+      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+
+variables:
+  claude:
+    COMMIT_PUSH_REF: "`/devtools:commit-push`"
+  copilot:
+    COMMIT_PUSH_REF: "the commit-push skill"
+  cursor:
+    COMMIT_PUSH_REF: "the commit-push skill"

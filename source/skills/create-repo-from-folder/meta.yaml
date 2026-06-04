@@ -1,0 +1,16 @@
+platforms:
+  claude:
+    frontmatter:
+      name: create-repo-from-folder
+      description: Initialize a local folder as a Git repository, create a GitHub repository with the current folder name using GitHub CLI, and push the first commit. Use when asked to publish the current folder quickly or bootstrap a new repo with gh.
+      disable-model-invocation: false
+      user-invokable: true
+      allowed-tools: Bash
+  copilot:
+    frontmatter:
+      name: create-repo-from-folder
+      description: Initialize a local folder as a Git repository, create a GitHub repository with the current folder name using GitHub CLI, and push the first commit. Use when asked to publish the current folder quickly or bootstrap a new repo with gh.
+  cursor:
+    frontmatter:
+      name: create-repo-from-folder
+      description: Initialize a local folder as a Git repository, create a GitHub repository with the current folder name using GitHub CLI, and push the first commit. Use when asked to publish the current folder quickly or bootstrap a new repo with gh.

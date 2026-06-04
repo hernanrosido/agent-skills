@@ -1,0 +1,16 @@
+platforms:
+  claude:
+    frontmatter:
+      name: commit-push
+      description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push or save changes to git.
+      disable-model-invocation: false
+      user-invokable: true
+      allowed-tools: Bash
+  copilot:
+    frontmatter:
+      name: commit-push
+      description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git.
+  cursor:
+    frontmatter:
+      name: commit-push
+      description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git.

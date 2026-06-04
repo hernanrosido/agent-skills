@@ -87,4 +87,4 @@ Write a file called `RELEASE-NOTES.md` in the repository root with this structur
 
 ## 5. Final action
 
-Once the release notes are written, commit the changes with a suitable commit message.
+Once the release notes are written, invoke the commit-push skill to commit the changes.

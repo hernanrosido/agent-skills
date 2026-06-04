@@ -1,0 +1,25 @@
+platforms:
+  claude:
+    frontmatter:
+      name: arch-diagram
+      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script and PNG image, and sets up a hook to auto-rebuild on edits. Use when asked to create, draw, or visualize an architecture or system diagram.
+      disable-model-invocation: false
+      user-invokable: true
+      argument-hint: "[img-folder]"
+      allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+  copilot:
+    frontmatter:
+      name: arch-diagram
+      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script and PNG image.
+  cursor:
+    frontmatter:
+      name: arch-diagram
+      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script and PNG image.
+
+variables:
+  claude:
+    ARGUMENTS: "Argument (via `$ARGUMENTS`)"
+  copilot:
+    ARGUMENTS: "Argument"
+  cursor:
+    ARGUMENTS: "Argument"
