@@ -88,19 +88,19 @@ with Diagram(
     filename=OUT,
     outformat="png",
     graph_attr={
-        "fontsize": "16",
+    "fontsize": "22",
         "pad": "0.75",
-        "ranksep": "2.0",
-        "nodesep": "0.5",
+    "ranksep": "1.3",
+    "nodesep": "0.9",
         "size": "16,9",
-        "ratio": "fill",
-        "dpi": "120",
+    "ratio": "compress",
+    "dpi": "150",
         "label": "Powered by Hernan Rosido Tech",
         "labelloc": "b",
         "labeljust": "r",
     },
-    node_attr={"fontsize": "10"},
-    edge_attr={"fontsize": "9"},
+  node_attr={"fontsize": "15"},
+  edge_attr={"fontsize": "12"},
     show=False,
     direction="LR",
 ):
@@ -120,6 +120,36 @@ with Diagram(
 - `Edge(style="dashed", color="gray")` for supporting / read-only flows
 - Multi-line node labels use `\n`
 - `constraint="false"` on an edge keeps rank intact when cross-connecting distant nodes
+
+**Readability rules (DO THIS):**
+- DO use explicit readability targets when tuning fonts: graph title around `22`, node text around `15`, edge text around `12`.
+- DO keep `dpi` in the `140-160` range for clarity without excessive canvas growth.
+- DO keep edge labels short (prefer one-word verbs like `deploy`, `state`, `oidc`, `outputs`).
+- DO keep edge labels under `12` characters when possible.
+- DO put detailed wording in node labels, not edge labels.
+- DO collapse repeated infrastructure into one aggregate node when readability drops.
+- DO aggregate when a cluster grows beyond about `8` nodes or when cross-lines start to dominate.
+- DO minimize cross-cluster edges; keep only primary flows first.
+- DO remove non-essential secondary/supporting flows before changing spacing values.
+- DO acknowledge auto-layout limits: `diagrams` uses Graphviz auto-placement and exact coordinates are not guaranteed.
+- DO prefer iterative simplification first, then spacing/font tuning.
+
+**Readability rules (DO NOT DO THIS):**
+- DO NOT rely on long multi-line edge labels to carry core detail.
+- DO NOT keep optional dashed support lines if they create visual noise.
+- DO NOT keep separate nodes for repeated backend/storage details when one summary node communicates the same intent.
+- DO NOT try to micro-tune exact node positions as the primary fix strategy.
+
+**Preset guidance (pick one):**
+- Dense diagram preset (many nodes/edges): `size="16,9" to "18,10"`, `ranksep="1.2" to "1.5"`, `nodesep="0.9"`, `ratio="compress"`, `dpi="140" to "160"`.
+- Simple diagram preset (fewer nodes/edges): `size="14,8" to "16,9"`, `ranksep="1.6" to "2.0"`, `nodesep="0.8"`, `ratio="fill"`, `dpi="120" to "140"`.
+
+**Readability pass checklist (run before finalizing):**
+1. Shorten edge labels (prefer one word, keep under 12 chars).
+2. Collapse repeated infra/storage into aggregate nodes.
+3. Remove optional secondary edges, especially cross-cluster dashed lines.
+4. Re-render.
+5. Inspect for overlaps and only then tune spacing/font values.
 
 ### 4. Ensure the Hook is Set Up
 
