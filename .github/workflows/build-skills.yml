@@ -1,0 +1,95 @@
+name: Build skills
+
+# Regenerates the per-platform skill files from source/ and bumps the plugin
+# minor version whenever the generated output changes.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "source/**"
+  workflow_dispatch:
+    inputs:
+      force_bump:
+        description: "Bump the minor version even if the build produces no changes"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-skills
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Build platform skills
+        run: python3 source/build.py
+
+      - name: Detect generated changes
+        id: changes
+        run: |
+          git add -A claude-plugins copilot-plugins cursor-plugins
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in generated skill files."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+
+      - name: Bump minor version
+        id: version
+        if: steps.changes.outputs.changed == 'true' || inputs.force_bump
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          from pathlib import Path
+
+          files = [
+              Path("claude-plugins/devtools/.claude-plugin/plugin.json"),
+              Path("copilot-plugins/devtools/plugin.json"),
+              Path("cursor-plugins/devtools/.cursor-plugin/plugin.json"),
+              Path(".claude-plugin/marketplace.json"),
+          ]
+          pattern = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
+
+          # Start from the highest version found so the files converge
+          versions = [
+              tuple(int(n) for n in m.groups()[1:4])
+              for f in files
+              for m in pattern.finditer(f.read_text())
+          ]
+          major, minor, _ = max(versions)
+          new = f"{major}.{minor + 1}.0"
+
+          # Regex replace keeps each file's existing formatting intact
+          for f in files:
+              f.write_text(pattern.sub(rf"\g<1>{new}\g<5>", f.read_text()))
+              print(f"{f}: {new}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"new={new}\n")
+          EOF
+          git add -A claude-plugins copilot-plugins cursor-plugins .claude-plugin
+
+      - name: Commit and push
+        if: steps.version.outputs.new != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(plugins): build skills and bump to v${{ steps.version.outputs.new }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

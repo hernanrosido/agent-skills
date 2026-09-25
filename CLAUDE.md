@@ -86,7 +86,7 @@ python3 source/build.py -target claude -skills commit-push         # one platfor
 python3 source/build.py -skills commit-push tech-spec-builder      # all platforms, two skills
 ```
 
-The CI/CD pipeline runs the build and publishes the platform skill directories. Run `build.py` locally only to test a skill, and do not commit its output.
+The CI/CD pipeline ([.github/workflows/build-skills.yml](.github/workflows/build-skills.yml)) runs on pushes to `main` that touch `source/**`, or manually via `workflow_dispatch`. It runs `build.py`, and when the generated files change it bumps the minor version in all plugin manifests and `.claude-plugin/marketplace.json`, then commits the result back to `main`. Run `build.py` locally only to test a skill, and do not commit its output. Do not bump versions by hand.
 
 ## Local testing (Claude Code)
 
