@@ -7,5 +7,5 @@
   },
   "repository": "https://github.com/hernanrosido/agent-skills",
   "license": "MIT",
-  "keywords": ["devops", "git", "commit", "readme", "conventional-commits", "tech-spec", "release-notes"]
+  "keywords": ["devops", "git", "commit", "readme", "conventional-commits", "tech-spec", "release-notes", "youtube", "summary"]
 }

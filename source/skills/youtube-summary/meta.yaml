@@ -1,0 +1,25 @@
+platforms:
+  claude:
+    frontmatter:
+      name: youtube-summary
+      description: Summarize a YouTube video into a structured Markdown file. Fetches the transcript (captions first, Whisper transcription as fallback) and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a YouTube video.
+      disable-model-invocation: false
+      user-invokable: true
+      argument-hint: "<youtube-url> [output-file]"
+      allowed-tools: Bash, Read, Write, Edit
+  copilot:
+    frontmatter:
+      name: youtube-summary
+      description: Summarize a YouTube video into a structured Markdown file. Fetches the transcript (captions first, Whisper transcription as fallback) and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a YouTube video.
+  cursor:
+    frontmatter:
+      name: youtube-summary
+      description: Summarize a YouTube video into a structured Markdown file. Fetches the transcript (captions first, Whisper transcription as fallback) and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a YouTube video.
+
+variables:
+  claude:
+    ARGUMENTS: "Use `$ARGUMENTS`"
+  copilot:
+    ARGUMENTS: "Use the user's input"
+  cursor:
+    ARGUMENTS: "Use the user's input"
