@@ -26,6 +26,11 @@ Platform manifests:
 - `cursor-plugins/devtools/.cursor-plugin/plugin.json` — Cursor
 - `.claude-plugin/marketplace.json` — Claude Code marketplace catalog
 
+MCP servers bundled with the plugin (hand-maintained, not generated — keep the three in sync):
+- `claude-plugins/devtools/.mcp.json` — Claude Code
+- `copilot-plugins/devtools/.mcp.json` — Copilot CLI (each server needs `"type"`)
+- `cursor-plugins/devtools/mcp.json` — Cursor
+
 ## Skills
 
 | Skill | Description |
@@ -36,6 +41,7 @@ Platform manifests:
 | `release-notes-generator` | Release notes from PR commit history |
 | `create-repo-from-folder` | Bootstrap a GitHub repo from the current folder |
 | `youtube-summary` | Structured Markdown summary of a YouTube video |
+| `report-summary` | Structured Markdown summary of a report (PDF, DOCX, HTML) via MCP |
 
 ## Working with skills
 

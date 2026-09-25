@@ -32,6 +32,7 @@ devtools/
 │       │   └── meta.yaml                       # Per-platform frontmatter + variables
 │       ├── create-repo-from-folder/
 │       ├── release-notes-generator/
+│       ├── report-summary/
 │       ├── tech-spec-builder/
 │       ├── update-readme/
 │       └── youtube-summary/
@@ -53,6 +54,7 @@ devtools/
 | `release-notes-generator` | Release notes from PR commit history |
 | `create-repo-from-folder` | Bootstrap a GitHub repo from the current folder |
 | `youtube-summary` | Structured Markdown summary of a YouTube video |
+| `report-summary` | Structured Markdown summary of a report (PDF, DOCX, HTML) via MCP |
 
 ---
 
