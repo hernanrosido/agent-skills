@@ -28,9 +28,14 @@ PLATFORMS = {
     "claude":  REPO_ROOT / "claude-plugins/devtools/skills",
     "copilot": REPO_ROOT / "copilot-plugins/devtools/skills",
     "cursor":  REPO_ROOT / "cursor-plugins/devtools/skills",
+    "opencode": REPO_ROOT / "opencode-plugins/devtools/skills",
 }
 
 VAR_PATTERN = re.compile(r"\{\{(\w+)\}\}")
+
+# Agent Skills name rule enforced by OpenCode: lowercase alphanumerics with single
+# hyphen separators, 1-64 chars, and it must match the skill's directory name
+NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # YAML-special first characters that require quoting a scalar value
 # '<' is not strictly special in YAML but we quote it to match the conventional style
@@ -54,7 +59,12 @@ def serialize_value(value) -> str:
 def build_frontmatter(fields: dict) -> str:
     lines = ["---"]
     for key, value in fields.items():
-        lines.append(f"{key}: {serialize_value(value)}")
+        if isinstance(value, dict):
+            # Nested string map (e.g. OpenCode `metadata`), emitted as a block mapping
+            lines.append(f"{key}:")
+            lines.extend(f"  {k}: {serialize_value(v)}" for k, v in value.items())
+        else:
+            lines.append(f"{key}: {serialize_value(value)}")
     lines.append("---")
     return "\n".join(lines)
 
@@ -73,6 +83,24 @@ def apply_variables(body: str, variables: dict, skill: str, platform: str) -> st
 
     result = VAR_PATTERN.sub(replace, body)
     return result, errors
+
+
+def validate_frontmatter(frontmatter: dict, skill: str, platform: str) -> int:
+    """Check the name/description rules shared by the Agent Skills platforms."""
+    errors = []
+    name = str(frontmatter.get("name", ""))
+    description = str(frontmatter.get("description", ""))
+
+    if name != skill:
+        errors.append(f"name '{name}' must match directory name '{skill}'")
+    if not NAME_PATTERN.match(name) or len(name) > 64:
+        errors.append(f"name '{name}' must be 1-64 lowercase alphanumerics separated by single hyphens")
+    if not 1 <= len(description) <= 1024:
+        errors.append(f"description must be 1-1024 characters (got {len(description)})")
+
+    for error in errors:
+        print(f"  ERROR [{skill}/{platform}]: {error}", file=sys.stderr)
+    return len(errors)
 
 
 def build(target: str = None, skills: list = None) -> int:
@@ -107,6 +135,7 @@ def build(target: str = None, skills: list = None) -> int:
                 **meta.get("variables", {}).get(platform, {}),
             }
 
+            total_errors += validate_frontmatter(frontmatter, skill_name, platform)
             rendered_body, errors = apply_variables(body, platform_vars, skill_name, platform)
             total_errors += errors
 
@@ -118,7 +147,7 @@ def build(target: str = None, skills: list = None) -> int:
             print(f"  → {platform}: {out_path.relative_to(REPO_ROOT)}")
 
     if total_errors:
-        print(f"\n{total_errors} error(s) found. Fix undefined variables before committing.", file=sys.stderr)
+        print(f"\n{total_errors} error(s) found. Fix them before committing.", file=sys.stderr)
 
     return total_errors
 

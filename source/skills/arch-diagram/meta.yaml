@@ -15,6 +15,12 @@ platforms:
     frontmatter:
       name: arch-diagram
       description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script and PNG image.
+  opencode:
+    frontmatter:
+      name: arch-diagram
+      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script and PNG image.
+      license: MIT
+      compatibility: opencode
 
 variables:
   claude:
@@ -22,4 +28,6 @@ variables:
   copilot:
     ARGUMENTS: "Argument"
   cursor:
+    ARGUMENTS: "Argument"
+  opencode:
     ARGUMENTS: "Argument"

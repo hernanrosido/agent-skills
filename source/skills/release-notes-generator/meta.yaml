@@ -15,11 +15,23 @@ platforms:
     frontmatter:
       name: release-notes-generator
       description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+  opencode:
+    frontmatter:
+      name: release-notes-generator
+      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+      license: MIT
+      compatibility: opencode
 
 variables:
   claude:
+    ARGUMENTS: "Use `$ARGUMENTS`"
     COMMIT_PUSH_REF: "`/devtools:commit-push`"
   copilot:
+    ARGUMENTS: "Use the user's input"
     COMMIT_PUSH_REF: "the commit-push skill"
   cursor:
+    ARGUMENTS: "Use the user's input"
+    COMMIT_PUSH_REF: "the commit-push skill"
+  opencode:
+    ARGUMENTS: "Use the user's input"
     COMMIT_PUSH_REF: "the commit-push skill"

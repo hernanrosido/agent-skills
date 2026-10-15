@@ -15,6 +15,12 @@ platforms:
     frontmatter:
       name: youtube-summary
       description: Summarize a YouTube video into a structured Markdown file. Fetches the transcript (captions first, Whisper transcription as fallback) and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a YouTube video.
+  opencode:
+    frontmatter:
+      name: youtube-summary
+      description: Summarize a YouTube video into a structured Markdown file. Fetches the transcript (captions first, Whisper transcription as fallback) and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a YouTube video.
+      license: MIT
+      compatibility: opencode
 
 variables:
   claude:
@@ -22,4 +28,6 @@ variables:
   copilot:
     ARGUMENTS: "Use the user's input"
   cursor:
+    ARGUMENTS: "Use the user's input"
+  opencode:
     ARGUMENTS: "Use the user's input"

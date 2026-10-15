@@ -15,6 +15,12 @@ platforms:
     frontmatter:
       name: update-readme
       description: Review and update the README.md file — fix grammar/typos, reword unclear sentences, and create or update the Table of Contents. Use when the README needs editing or when asked to update documentation.
+  opencode:
+    frontmatter:
+      name: update-readme
+      description: Review and update the README.md file — fix grammar/typos, reword unclear sentences, and create or update the Table of Contents. Use when the README needs editing or when asked to update documentation.
+      license: MIT
+      compatibility: opencode
 
 variables:
   claude:
@@ -22,4 +28,6 @@ variables:
   copilot:
     COMMIT_PUSH_REF: "the commit-push skill"
   cursor:
+    COMMIT_PUSH_REF: "the commit-push skill"
+  opencode:
     COMMIT_PUSH_REF: "the commit-push skill"

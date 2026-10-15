@@ -15,3 +15,9 @@ platforms:
     frontmatter:
       name: pr-merge
       description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
+  opencode:
+    frontmatter:
+      name: pr-merge
+      description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
+      license: MIT
+      compatibility: opencode

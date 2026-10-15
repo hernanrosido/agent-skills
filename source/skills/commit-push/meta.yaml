@@ -14,3 +14,9 @@ platforms:
     frontmatter:
       name: commit-push
       description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git.
+  opencode:
+    frontmatter:
+      name: commit-push
+      description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push, or save changes to git.
+      license: MIT
+      compatibility: opencode
