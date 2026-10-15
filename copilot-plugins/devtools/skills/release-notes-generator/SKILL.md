@@ -9,7 +9,7 @@ Generate a user-facing release notes document in Markdown from the commit histor
 
 ## 1. Gather commits
 
-Use `$ARGUMENTS` as the PR number or branch name. Determine the commit range and collect all commit messages:
+Use the user's input as the PR number or branch name. Determine the commit range and collect all commit messages:
 
 ```bash
 # If a PR number is provided, fetch its merge base and commits
