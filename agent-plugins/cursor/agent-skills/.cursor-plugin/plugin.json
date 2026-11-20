@@ -1,0 +1,11 @@
+{
+  "name": "agent-skills",
+  "description": "Agent Skills — agentic DevOps skills: conventional commit workflows, README maintenance, and tech spec generation for Cursor",
+  "version": "2.0.0",
+  "author": {
+    "name": "hernanrosido"
+  },
+  "repository": "https://github.com/hernanrosido/hernanrosido",
+  "license": "MIT",
+  "keywords": ["devops", "git", "commit", "readme", "conventional-commits", "tech-spec", "release-notes", "youtube", "summary", "reports", "mcp"]
+}

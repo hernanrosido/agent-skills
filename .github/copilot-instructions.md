@@ -6,32 +6,28 @@
 - Keep language tool-agnostic where possible, and use platform-specific phrasing only where required by that platform.
 
 ## Architecture
-- This is a monorepo with three plugin targets:
-  - claude-plugins/devtools
-  - copilot-plugins/devtools
-  - cursor-plugins/devtools
-- Each target contains the same core skills under a skills subtree:
-  - commit-push
-  - update-readme
-  - tech-spec-builder
-  - release-notes-generator
+- `hernanrosido` is a monorepo of custom development tools for Hernan Rosido; each tool lives in its own top-level folder.
+- `agent-plugins/` holds **Agent Skills**, a plugin named `agent-skills` with four platform targets:
+  - agent-plugins/claude/agent-skills
+  - agent-plugins/copilot/agent-skills
+  - agent-plugins/cursor/agent-skills
+  - agent-plugins/opencode/agent-skills
+- Skills are authored once in `agent-plugins/source/skills/<name>/` (`SKILL.md` body + `meta.yaml` per-platform frontmatter/variables). The `skills/` folders of each target are generated — never edit them directly.
 - Manifest locations differ by platform:
-  - Claude: claude-plugins/devtools/.claude-plugin/plugin.json
-  - Copilot CLI: copilot-plugins/devtools/plugin.json
-  - Cursor: cursor-plugins/devtools/.cursor-plugin/plugin.json
+  - Claude: agent-plugins/claude/agent-skills/.claude-plugin/plugin.json
+  - Copilot CLI: agent-plugins/copilot/agent-skills/plugin.json
+  - Cursor: agent-plugins/cursor/agent-skills/.cursor-plugin/plugin.json
+  - Marketplace catalog: .claude-plugin/marketplace.json (repo root; .github/plugin/marketplace.json is a symlink to it)
 
 ## Build and Test
-- There is no build system, package manager workflow, or automated test suite in this repo.
-- Validate changes by checking:
-  - Skill content remains coherent and complete in each platform directory.
-  - Any cross-platform skill change is mirrored where applicable.
-  - Manifest metadata and README references stay consistent with edited content.
+- `python3 agent-plugins/source/build.py` (requires `pyyaml`) builds every skill for every platform; use it locally only to test, and do not commit its output.
+- The `Build skills` workflow (.github/workflows/build-skills.yml) runs on pushes to `main` touching `agent-plugins/source/**`, regenerates the platform skills, and bumps the plugin minor version. Do not bump versions by hand.
 
 ## Conventions
-- When updating shared skill behavior, mirror changes across all three platform skill directories unless a platform-specific difference is intentional.
+- Change shared skill behavior in `agent-plugins/source/`; put platform-specific wording in `meta.yaml` variables.
 - Keep platform-specific invocation syntax correct:
-  - Claude skills are invoked with /devtools:<skill-name>.
-  - Copilot and Cursor skill naming follows their plugin conventions.
+  - Claude and Cursor skills are invoked with /agent-skills:<skill-name>.
+  - Copilot and OpenCode skill naming follows their plugin conventions.
 - Follow the repo commit policy when asked to prepare commit messages:
   - Conventional Commits
   - Hyper-summarized subject line (5-10 words)

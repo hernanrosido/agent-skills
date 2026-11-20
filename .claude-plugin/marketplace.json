@@ -4,14 +4,14 @@
     "name": "hernanrosido"
   },
   "metadata": {
-    "description": "Agentic DevOps Tools"
+    "description": "Agent Skills — custom development tools by Hernan Rosido"
   },
   "plugins": [
     {
-      "name": "devtools",
-      "source": "./claude-plugins/devtools",
-      "description": "Agentic DevOps Tools and skills",
-      "version": "1.3.0",
+      "name": "agent-skills",
+      "source": "./agent-plugins/claude/agent-skills",
+      "description": "Agent Skills — agentic DevOps skills",
+      "version": "2.0.0",
       "keywords": ["devops", "git", "commit", "readme", "conventional-commits"]
     }
   ]
