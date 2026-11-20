@@ -1,4 +1,4 @@
-# hernanrosido
+# Agent Skills
 
 ## Overview
 
@@ -21,7 +21,7 @@
 ## Repository structure
 
 ```
-hernanrosido/
+tools/
 ├── .claude-plugin/marketplace.json   # Claude Code / Copilot marketplace catalog (hernanrosido)
 ├── .github/
 │   ├── plugin/marketplace.json       # Symlink to the catalog above
@@ -35,7 +35,7 @@ hernanrosido/
 └── README.md
 ```
 
-The marketplace catalog stays at the repository root because Claude Code and Copilot CLI look for it there when you run `marketplace add hernanrosido/hernanrosido`.
+The marketplace catalog stays at the repository root because Claude Code and Copilot CLI look for it there when you run `marketplace add hernanrosido/agent-skills`.
 
 ## CI/CD
 

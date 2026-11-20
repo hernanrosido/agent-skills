@@ -47,9 +47,9 @@ Install through the in-editor plugin manager — no terminal commands required.
 
    ![Type /plugin in the Claude chat input](assets/screenshots/01-open-plugin-manager.png)
 
-2. **Add the marketplace.** Switch to the **Marketplaces** tab, paste `hernanrosido/hernanrosido` into the **GitHub repo, URL, or path…** field, then click **Add**. It registers as **hernanrosido**.
+2. **Add the marketplace.** Switch to the **Marketplaces** tab, paste `hernanrosido/agent-skills` into the **GitHub repo, URL, or path…** field, then click **Add**. It registers as **hernanrosido**.
 
-   ![Add hernanrosido/hernanrosido on the Marketplaces tab](assets/screenshots/02-add-marketplace.png)
+   ![Add hernanrosido/agent-skills on the Marketplaces tab](assets/screenshots/02-add-marketplace.png)
 
 3. **Install the plugin.** Switch to the **Plugins** tab. Under **AVAILABLE**, find **agent-skills** and click **Install**.
 
@@ -72,7 +72,7 @@ Install through the in-editor plugin manager — no terminal commands required.
 ### From this GitHub marketplace
 
 ```bash
-/plugin marketplace add hernanrosido/hernanrosido
+/plugin marketplace add hernanrosido/agent-skills
 /plugin install agent-skills@hernanrosido
 ```
 
@@ -95,7 +95,7 @@ Example:
 ### Manual install (local directory)
 
 ```bash
-/plugin marketplace add /path/to/hernanrosido
+/plugin marketplace add /path/to/tools
 /plugin install agent-skills@hernanrosido
 ```
 

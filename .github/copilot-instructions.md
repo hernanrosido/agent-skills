@@ -6,7 +6,7 @@
 - Keep language tool-agnostic where possible, and use platform-specific phrasing only where required by that platform.
 
 ## Architecture
-- `hernanrosido` is a monorepo of custom development tools for Hernan Rosido; each tool lives in its own top-level folder.
+- `tools` (Agent Skills) is a monorepo of custom development tools for Hernan Rosido; each tool lives in its own top-level folder.
 - `agent-plugins/` holds **Agent Skills**, a plugin named `agent-skills` with four platform targets:
   - agent-plugins/claude/agent-skills
   - agent-plugins/copilot/agent-skills

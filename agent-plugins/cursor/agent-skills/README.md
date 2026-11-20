@@ -44,7 +44,7 @@ agent-plugins/cursor/agent-skills/
 If your organization has a team marketplace, an admin can import the plugin from GitHub:
 
 1. Go to **Dashboard → Settings → Plugins → Import**
-2. Paste the repository URL: `https://github.com/hernanrosido/hernanrosido`
+2. Paste the repository URL: `https://github.com/hernanrosido/agent-skills`
 3. The plugin will be available for team members to install (or auto-installed if marked as required)
 
 ### Manual install (local directory)
@@ -54,14 +54,14 @@ Cursor does not have a built-in "load from local directory" option, but you can 
 1. Clone this repository (or download the `agent-plugins/cursor/agent-skills/` directory):
 
    ```bash
-   git clone https://github.com/hernanrosido/hernanrosido.git
+   git clone https://github.com/hernanrosido/agent-skills.git
    ```
 
 2. Copy the plugin into Cursor's local plugin directory:
 
    ```bash
    mkdir -p ~/.cursor/plugins
-   cp -r hernanrosido/agent-plugins/cursor/agent-skills ~/.cursor/plugins/agent-skills
+   cp -r tools/agent-plugins/cursor/agent-skills ~/.cursor/plugins/agent-skills
    ```
 
 3. **Restart Cursor** (a full restart, not just Reload Window) for the plugin to be loaded.

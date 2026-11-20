@@ -43,7 +43,7 @@ agent-plugins/copilot/agent-skills/
 
 
 ```bash
-copilot plugin marketplace add hernanrosido/hernanrosido
+copilot plugin marketplace add hernanrosido/agent-skills
 copilot plugin install agent-skills@hernanrosido
 ```
 
@@ -87,8 +87,8 @@ Copilot CLI plugins are not directly available in regular VS Code Copilot Chat s
 
    ```bash
    tmp_dir=$(mktemp -d)
-   git clone --filter=blob:none --no-checkout https://github.com/hernanrosido/hernanrosido.git "$tmp_dir/hernanrosido"
-   cd "$tmp_dir/hernanrosido"
+   git clone --filter=blob:none --no-checkout https://github.com/hernanrosido/agent-skills.git "$tmp_dir/tools"
+   cd "$tmp_dir/tools"
    git sparse-checkout init --cone
    git sparse-checkout set agent-plugins/copilot/agent-skills
    git checkout main
@@ -98,7 +98,7 @@ Copilot CLI plugins are not directly available in regular VS Code Copilot Chat s
 
    ```bash
    mkdir -p "$copilot_scope/skills"
-   cp -rf "$tmp_dir/hernanrosido/agent-plugins/copilot/agent-skills/skills/." "$copilot_scope/skills/"
+   cp -rf "$tmp_dir/tools/agent-plugins/copilot/agent-skills/skills/." "$copilot_scope/skills/"
    ```
 
 4. Clean up the temporary directory:
