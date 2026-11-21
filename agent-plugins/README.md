@@ -41,7 +41,7 @@ The Claude Code / Copilot marketplace catalog lives at the repository root in [.
 
 | Skill | Description |
 |-------|-------------|
-| `arch-diagram` | Architecture diagrams with the Python `diagrams` library |
+| `arch-diagram` | Architecture diagrams (PNG + SVG) with the Python [Diagrams](https://diagrams.mingrammer.com/) library and [Graphviz](https://graphviz.org/) |
 | `commit-push` | Conventional commit workflow with hyper-summarized messages |
 | `create-repo-from-folder` | Bootstrap a GitHub repo from the current folder |
 | `pr-merge` | Open a PR with an auto-generated description and auto squash-merge |
@@ -155,3 +155,5 @@ The [Build skills](../.github/workflows/build-skills.yml) workflow runs on pushe
 - [GitHub Copilot CLI skills documentation](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/skills)
 - [Cursor plugins documentation](https://cursor.com/docs/reference/plugins)
 - [OpenCode skills documentation](https://opencode.ai/docs/skills/)
+- [Diagrams (Python diagram-as-code library)](https://diagrams.mingrammer.com/), used by `arch-diagram`
+- [Graphviz](https://graphviz.org/), the layout engine behind Diagrams
