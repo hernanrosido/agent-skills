@@ -18,6 +18,7 @@ agent-plugins/claude/agent-skills/
     ├── pr-merge/SKILL.md
     ├── release-notes-generator/SKILL.md
     ├── report-summary/SKILL.md
+    ├── svg-diagram/SKILL.md
     ├── tech-spec-builder/SKILL.md
     ├── update-readme/SKILL.md
     └── youtube-summary/SKILL.md
@@ -33,6 +34,7 @@ agent-plugins/claude/agent-skills/
 | `/agent-skills:pr-merge` | Open a PR with an auto-generated description and enable auto squash-merge |
 | `/agent-skills:release-notes-generator` | Generate a release notes document from PR commit history |
 | `/agent-skills:report-summary` | Structured Markdown summary of a report (PDF, DOCX, PPTX, XLSX, HTML) via the markitdown MCP server |
+| `/agent-skills:svg-diagram` | Hand-laid-out SVG diagrams (architecture, flow, sequence) with a Python helper kit, geometry check and visual review |
 | `/agent-skills:tech-spec-builder` | Generate a Functional Spec document for an existing application with Mermaid diagrams |
 | `/agent-skills:update-readme` | Review and update a README.md — fix grammar/typos, reword unclear sentences, create or update the Table of Contents |
 | `/agent-skills:youtube-summary` | Structured Markdown summary of a YouTube video |

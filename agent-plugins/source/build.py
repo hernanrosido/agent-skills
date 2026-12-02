@@ -11,12 +11,15 @@ Usage:
 Each skill under source/skills/<name>/ needs:
   SKILL.md   — body-only content, no frontmatter; use {{VAR}} for platform differences
   meta.yaml  — per-platform frontmatter and variable substitutions
+Any other file in the skill folder (scripts/, reference/, examples/, ...) is copied
+verbatim to every platform, without variable substitution.
 
 Requires: pip install pyyaml
 """
 
 import argparse
 import re
+import shutil
 import sys
 import yaml
 from pathlib import Path
@@ -37,6 +40,10 @@ VAR_PATTERN = re.compile(r"\{\{(\w+)\}\}")
 # Agent Skills name rule enforced by OpenCode: lowercase alphanumerics with single
 # hyphen separators, 1-64 chars, and it must match the skill's directory name
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+# Source-only files that are never copied to the platform directories
+SOURCE_ONLY = {"SKILL.md", "meta.yaml"}
+IGNORED = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 
 # YAML-special first characters that require quoting a scalar value
 # '<' is not strictly special in YAML but we quote it to match the conventional style
@@ -142,8 +149,20 @@ def build(target: str = None, skills: list = None) -> int:
 
             content = build_frontmatter(frontmatter) + "\n\n" + rendered_body
 
-            out_path = output_dir / skill_name / "SKILL.md"
-            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_dir = output_dir / skill_name
+            # Rebuild from scratch so files deleted from source disappear from the output
+            if out_dir.exists():
+                shutil.rmtree(out_dir)
+            out_dir.mkdir(parents=True)
+            for item in sorted(skill_dir.iterdir()):
+                if item.name in SOURCE_ONLY or IGNORED(str(skill_dir), [item.name]):
+                    continue
+                if item.is_dir():
+                    shutil.copytree(item, out_dir / item.name, ignore=IGNORED)
+                else:
+                    shutil.copy2(item, out_dir / item.name)
+
+            out_path = out_dir / "SKILL.md"
             out_path.write_text(content)
             print(f"  → {platform}: {out_path.relative_to(REPO_ROOT)}")
 

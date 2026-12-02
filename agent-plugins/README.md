@@ -47,6 +47,7 @@ The Claude Code / Copilot marketplace catalog lives at the repository root in [.
 | `pr-merge` | Open a PR with an auto-generated description and auto squash-merge |
 | `release-notes-generator` | Release notes from PR commit history |
 | `report-summary` | Structured Markdown summary of a report (PDF, DOCX, HTML) via MCP |
+| `svg-diagram` | Hand-laid-out SVG diagrams (architecture, flow, sequence) with a Python helper kit, a [Playwright](https://playwright.dev/python/) geometry check and visual review |
 | `tech-spec-builder` | Functional spec generator with Mermaid diagrams |
 | `update-readme` | README review, grammar fixes, and TOC generation |
 | `youtube-summary` | Structured Markdown summary of a YouTube video |
@@ -157,3 +158,4 @@ The [Build skills](../.github/workflows/build-skills.yml) workflow runs on pushe
 - [OpenCode skills documentation](https://opencode.ai/docs/skills/)
 - [Diagrams (Python diagram-as-code library)](https://diagrams.mingrammer.com/), used by `arch-diagram`
 - [Graphviz](https://graphviz.org/), the layout engine behind Diagrams
+- [Playwright for Python](https://playwright.dev/python/), used by `svg-diagram` to measure text geometry and render PNGs
