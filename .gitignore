@@ -1,0 +1,6 @@
+# Local QA output of skill testing (rendered diagrams, defect rounds): not part of the plugin
+qa/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
