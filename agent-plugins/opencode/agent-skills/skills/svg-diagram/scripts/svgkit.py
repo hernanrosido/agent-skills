@@ -6,7 +6,7 @@ diffable and editable. Text is escaped automatically: write plain '<', '&'.
 Usage (one script per diagram, kept next to the output so it can be edited later):
 
     import sys; sys.path.insert(0, "<skill dir>/scripts")
-    from svgkit import Diagram, sequence, C
+    from svgkit import Diagram, sequence, lane, flow, C
     d = Diagram("vnet-arch", 780, 430, title="Two levels of fan-out",
                 caption="One sentence that says what the reader should notice.")
     d.box(200, 120, 230, 52, "Stage 1: Discovery", ["job query"], C.blue, C.blue_bg)
@@ -274,3 +274,72 @@ def lane(d: Diagram, y, title, steps, color=C.blue, x0=15, w=142, gap=10, h=70, 
         if i:
             d.arrow([(x - gap, y + 10 + h / 2), (x - 2, y + 10 + h / 2)])
     return y + 10 + h
+
+
+# ------------------------------------------------------------------- flowcharts
+_FLOW_KIND = {  # kind -> (stroke, fill)
+    "start": (C.slate, C.white), "proc": (C.blue, C.white), "dec": (C.amber, C.amber_bg),
+    "ok": (C.green, C.green_bg), "warn": (C.amber, C.amber_bg), "fail": (C.red, C.red_bg),
+}
+_FLOW_MAIN = (226, 300)    # x, width of the main column
+_FLOW_RIGHT = (600, 166)   # right side boxes (fail-closed exits)
+_FLOW_LEFT = (14, 170)     # left side boxes (other outcomes)
+_FLOW_GAP = 24
+
+
+def _flow_height(lines):
+    return 46 if len(lines) <= 1 else 36 + 14 * (len(lines) - 1) + 12
+
+
+def flow(id, title, items, caption=None, width=780, top=40, aria=None):
+    """Flowchart laid out automatically: one main column top to bottom, each decision with an
+    optional branch to a side box (failures on the right, other outcomes on the left).
+    Box heights come from their line count, so no coordinates are needed.
+
+    items: [dict(kind, title, lines=[...], down="label", branch=(...)), ...]
+      kind    start | proc | dec | ok | warn | fail   (colour and meaning)
+      down    label on the arrow to the next item (e.g. "yes")
+      branch  (side, kind, label, title, lines[, rejoin])
+              side "right" or "left"; label on the side arrow; rejoin=True draws a dashed
+              path from the side box back into the next main item.
+    Returns the Diagram, so more elements can be added before save()."""
+    mx, mw = _FLOW_MAIN
+    rx, rw = _FLOW_RIGHT
+    lx, lw = _FLOW_LEFT
+    ys, y = [], top
+    for it in items:
+        h = _flow_height(it.get("lines", []))
+        ys.append((y, h))
+        y += h + _FLOW_GAP
+    d = Diagram(id, width, y + 6, title=title, caption=caption, aria=aria)
+    cx = mx + mw / 2
+    for i, it in enumerate(items):
+        y, h = ys[i]
+        col, fill = _FLOW_KIND[it["kind"]]
+        d.box(mx, y, mw, h, it["title"], it.get("lines", []), col, fill)
+        if i + 1 < len(items):
+            d.arrow([(cx, y + h), (cx, ys[i + 1][0] - 2)])
+            if it.get("down"):
+                d.text(cx + 8, y + h + _FLOW_GAP / 2 + 4, it["down"], C.muted, 10)
+        br = it.get("branch")
+        if br:
+            side, kind, label, btitle, blines = br[:5]
+            rejoin = len(br) > 5 and br[5]
+            bcol, bfill = _FLOW_KIND[kind]
+            bh = _flow_height(blines)
+            by = y + h / 2 - bh / 2
+            ay = y + h / 2
+            if side == "right":
+                d.box(rx, by, rw, bh, btitle, blines, bcol, bfill)
+                d.arrow([(mx + mw, ay), (rx - 2, ay)], bcol)
+                d.text((mx + mw + rx) / 2, ay - 5, label, bcol, 10, "middle")
+            else:
+                d.box(lx, by, lw, bh, btitle, blines, bcol, bfill)
+                d.arrow([(mx, ay), (lx + lw + 2, ay)], bcol)
+                d.text((lx + lw + mx) / 2, ay - 5, label, bcol, 10, "middle")
+            if rejoin and i + 1 < len(items):
+                ny, nh = ys[i + 1]
+                bx = (lx + lw / 2) if side == "left" else (rx + rw / 2)
+                ex = mx - 2 if side == "left" else mx + mw + 2
+                d.arrow([(bx, by + bh), (bx, ny + nh / 2), (ex, ny + nh / 2)], bcol, dash=True)
+    return d

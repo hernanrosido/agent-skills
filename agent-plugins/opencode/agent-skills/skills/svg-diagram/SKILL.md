@@ -39,15 +39,30 @@ Put the script next to the output (for example `diagrams/src/<name>.py` → `dia
 
 ```python
 import sys; sys.path.insert(0, "<skill-dir>/scripts")
-from svgkit import Diagram, sequence, lane, C
+from svgkit import Diagram, sequence, lane, flow, C
 ```
 
 `<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.
+
+**Scripts committed to a repository** must not hard-code that path: it contains the plugin's version folder, which changes on every update. Read it from `SVGKIT_DIR` instead, and set the variable when you run the script:
+
+```python
+import os, sys
+sys.path.insert(0, os.environ.get("SVGKIT_DIR") or sys.exit("Set SVGKIT_DIR to the svg-diagram skill's scripts folder"))
+from svgkit import flow, C
+```
+
+```bash
+SVGKIT_DIR="<skill-dir>/scripts" python3 diagrams/src/<name>.py
+```
+
+Never copy `svgkit.py` or a layout helper into the project: if a diagram type needs a reusable layout, it belongs in `svgkit.py`.
 
 
 | Diagram type | Helpers | Example |
 | --- | --- | --- |
 | Architecture, fan-out, components | `Diagram.box`, `arrow`, `curve`, `lines`, `label` | `examples/flow_architecture.py` |
+| Flowchart: steps, decisions, exits (an action's or script's logic) | `flow()` with a list of steps: no coordinates, side branches for failures | `examples/flowchart_install.py` |
 | Pipeline with stages / swim lanes | `lane()` per lane, `box` for side inputs | see reference/helpers.md |
 | Sequence (who calls whom, in order) | `sequence()` with `msg`, `note`, `self`, `band` steps | `examples/sequence_agent.py` |
 | Before / after, two options | two panels with `rect` + `box`, same layout in both | see reference/helpers.md |
@@ -100,6 +115,6 @@ Change coordinates in the script, never the generated SVG. Regenerate, re-run th
 
 - `scripts/svgkit.py`: the helper library (import it; don't copy it into the project unless asked).
 - `scripts/check_svg.py`: validation, geometry check and PNG render (run it).
-- `examples/flow_architecture.py`, `examples/sequence_agent.py`: complete, checked examples to start from.
+- `examples/flow_architecture.py`, `examples/sequence_agent.py`, `examples/flowchart_install.py`: complete, checked examples to start from.
 - `reference/helpers.md`: API reference and patterns per diagram type.
 - `reference/layout-and-glitches.md`: spacing and typography numbers, colour meaning, glitch catalogue.

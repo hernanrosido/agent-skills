@@ -7,6 +7,7 @@
 - Primitives: text, lines, rect, box, note, arrow, curve, path, label, band, code, raw
 - `sequence()`
 - `lane()`
+- `flow()`
 - Layout helpers: `text_width`, `max_chars`
 - Patterns: fan-out, lanes, before/after, code to structure, phases
 
@@ -14,7 +15,7 @@
 
 ```python
 import sys; sys.path.insert(0, "<skill dir>/scripts")   # the folder that holds SKILL.md
-from svgkit import Diagram, sequence, lane, C, max_chars, text_width
+from svgkit import Diagram, sequence, lane, flow, C, max_chars, text_width
 ```
 
 All methods return `self` (except `note` and `code`, which return their height), so calls can be chained:
@@ -91,6 +92,30 @@ steps = [
 bottom = lane(d, y, "LANE TITLE", [(title, [lines], colour, fill), ...], color=C.blue, x0=15, w=142, gap=10, h=70)
 ```
 Draws the lane title at `y` and a row of boxes joined by arrows at `y+10`. Five boxes of 142 px with 10 px gaps fill 780 px. Leave ~40 px between lanes for side inputs (`box` + `arrow` up into the first step).
+
+## flow()
+
+```python
+d = flow(id, title, items, caption=None, width=780, top=40)
+items = [
+  dict(kind="start", title="Input: version", lines=["default 1.10.1"]),
+  dict(kind="dec", title="Runner is Linux X64?", lines=["RUNNER_OS / RUNNER_ARCH"], down="yes",
+       branch=("right", "fail", "no", "exit 1", ["unsupported runner"])),
+  dict(kind="proc", title="Download", lines=["curl -f"]),
+  dict(kind="ok", title="Installed", lines=["output: version"]),
+]
+d.save("diagrams/install.svg")
+```
+A flowchart laid out for you: one main column (x 226-526) top to bottom, boxes sized from their line count, arrows between them. No coordinates.
+
+| Key | Meaning |
+| --- | --- |
+| `kind` | `start` (slate), `proc` (blue), `dec` (amber decision), `ok` (green), `warn` (amber), `fail` (red) |
+| `title`, `lines` | box title and up to ~5 lines; keep lines within `max_chars(300)` |
+| `down` | label on the arrow to the next step (`"yes"`, `"no"`) |
+| `branch` | `(side, kind, label, title, lines[, rejoin])`: a side box beside the step. `"right"` for failures (`exit 1`), `"left"` for other outcomes. `rejoin=True` draws a dashed path from the side box into the **next** step, so use it only when the flow really continues there |
+
+Right boxes are 166 px wide, left boxes 170 px: keep their lines short (~25 characters). `flow()` returns the `Diagram`, so extra elements can be added before `save()`. For layouts that don't fit one column (parallel paths, loops), use `box` and `arrow` directly.
 
 ## Layout helpers
 
