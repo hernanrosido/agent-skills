@@ -51,7 +51,8 @@ MCP servers bundled with the plugin (hand-maintained, not generated — keep the
 | `arch-diagram` | Architecture diagrams with the Python `diagrams` library |
 | `commit-push` | Conventional commit workflow |
 | `create-repo-from-folder` | Bootstrap a GitHub repo from the current folder |
-| `pr-merge` | Open a PR with an auto-generated description and auto squash-merge |
+| `pr-create` | Open a PR with a conventional-commit title and a description from commit history |
+| `pr-merge` | Merge a PR, delete its head branch and switch to the base branch |
 | `release-notes-generator` | Release notes from PR commit history |
 | `report-summary` | Structured Markdown summary of a report (PDF, DOCX, HTML) via MCP |
 | `svg-diagram` | Hand-laid-out SVG diagrams with a Python helper kit and visual QA |

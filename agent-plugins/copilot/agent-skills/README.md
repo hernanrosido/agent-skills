@@ -14,6 +14,7 @@ agent-plugins/copilot/agent-skills/
     ├── arch-diagram/SKILL.md
     ├── commit-push/SKILL.md
     ├── create-repo-from-folder/SKILL.md
+    ├── pr-create/SKILL.md
     ├── pr-merge/SKILL.md
     ├── release-notes-generator/SKILL.md
     ├── report-summary/SKILL.md
@@ -31,7 +32,8 @@ agent-plugins/copilot/agent-skills/
 | `arch-diagram` | Architecture diagrams from a description with the Python `diagrams` library |
 | `commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
 | `create-repo-from-folder` | Bootstrap a GitHub repo from the current folder with the GitHub CLI |
-| `pr-merge` | Open a PR with an auto-generated description and enable auto squash-merge |
+| `pr-create` | Open a PR with a conventional-commit title and a description built from its commit history |
+| `pr-merge` | Merge a PR, delete its head branch (unless the repo does it on merge) and switch to the base branch |
 | `release-notes-generator` | Generate a release notes document from PR commit history |
 | `report-summary` | Structured Markdown summary of a report (PDF, DOCX, PPTX, XLSX, HTML) via the markitdown MCP server |
 | `svg-diagram` | Hand-laid-out SVG diagrams (architecture, flow, sequence) with a Python helper kit, geometry check and visual review |

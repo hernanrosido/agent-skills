@@ -1,95 +1,93 @@
-# PR Create & Auto-Merge
+# PR Merge
 
-## 1. Determine Branches
+Merge an existing pull request, delete its head branch, and switch back to the base branch. This skill never creates a PR: to open one, use {{PR_CREATE_REF}}.
 
-```bash
-# Current (source) branch
-git branch --show-current
+## 1. Identify the PR
 
-# Recent commits on this branch vs the base
-git log --oneline -10
-```
-
-If a `[base-branch]` argument was provided, use it. Otherwise, detect the default base:
+{{ARGUMENTS}} as the PR number, URL or head branch name, if one was given. Otherwise use the PR of the current branch. Read its state:
 
 ```bash
-# Find the repo's default branch (main or master)
-git remote show origin | grep "HEAD branch" | awk '{print $NF}'
+gh pr view [<pr>] --json number,url,title,state,isDraft,headRefName,baseRefName,isCrossRepository,mergeable,mergeStateStatus
 ```
 
-## 2. Build PR Title and Body from Commit History
+If no PR is found, stop and tell the user (suggest {{PR_CREATE_REF}} to open one).
 
-Get all commits ahead of the base branch:
+Then act on `state`:
+- `MERGED` — skip to step 5 and only clean up.
+- `CLOSED` — stop and tell the user the PR was closed without merging.
+- `OPEN` — continue.
+
+## 2. Check It Can Be Merged
+
+If `mergeable` is `UNKNOWN`, GitHub is still computing it: wait a few seconds and read the PR again.
+
+Stop and report the reason instead of merging if:
+- `isDraft` is `true` — ask the user to mark it ready first (`gh pr ready <pr>`).
+- `mergeable` is `CONFLICTING` (`mergeStateStatus: DIRTY`) — the head branch must be updated from the base first.
+
+If `mergeStateStatus` is anything but `CLEAN`, look at the checks:
 
 ```bash
-git log <base-branch>..HEAD --oneline
+gh pr checks <pr>
 ```
 
-### Title
+- **A required check failed, or a required review is missing** — stop and report it.
+- **Checks are still running** — ask the user whether to wait for them or to queue an auto-merge (step 4).
+- **`BEHIND`** — the base moved on and the repo requires up-to-date branches: offer to update the branch (`gh pr update-branch <pr>`) and then wait for the checks.
 
-Use the single most descriptive commit subject (usually the first or most recent). Strip the conventional-commit prefix for readability if there is only one logical change; keep it if the PR covers multiple scopes.
-
-### Body
-
-Generate a clean markdown body:
-
-```markdown
-## Summary
-
-- <bullet per commit, derived from commit messages>
-
-## Changes
-
-<Grouped by type if multiple: feat / fix / refactor / docs / chore>
-
-## Test plan
-
-- [ ] Verify <primary feature or fix>
-- [ ] Check no regressions in related areas
-```
-
-Keep bullets tight — one sentence each, imperative mood, lowercase first word (matching commit-push style).
-
-## 3. Create the PR
+## 3. Read the Repository Settings
 
 ```bash
-gh pr create \
-  --base <base-branch> \
-  --title "<generated title>" \
-  --body "$(cat <<'EOF'
-<generated body>
-EOF
-)"
+gh repo view --json deleteBranchOnMerge,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed
 ```
 
-If `gh pr create` fails because the branch has no upstream, push first:
+- **Merge method** — squash by default. Use another method only if the user asks for it or squash is not allowed (`squashMergeAllowed: false`); then pick the first allowed of merge commit, then rebase.
+- **Remote branch** — if `deleteBranchOnMerge` is `true`, GitHub deletes the head branch on merge and this skill must not. If it is `false`, this skill deletes it in step 5.
+
+## 4. Merge
 
 ```bash
-git push -u origin HEAD
+gh pr merge <pr> --squash      # or --merge / --rebase from step 3
 ```
 
-Then retry the `gh pr create` command.
+Do not pass `--delete-branch`: branch cleanup is done in step 5, so it respects the repository setting.
 
-## 4. Enable Auto Squash-Merge and Delete Branch
+If required checks are still pending and the user chose to queue it, add `--auto`. The PR then merges later, on its own: report that it is queued, skip the cleanup, and tell the user to run this skill again after the merge to clean up.
+
+Confirm the merge before cleaning up:
 
 ```bash
-gh pr merge --auto --squash --delete-branch
+gh pr view <pr> --json state,mergeCommit --jq '.state + " " + .mergeCommit.oid'
 ```
 
-This queues the PR to squash-merge automatically once all required checks pass. If the repo has no branch protection rules, the merge happens immediately.
-
-## 5. Switch to Base Branch and Sync
+## 5. Delete the Head Branch and Switch to the Base
 
 ```bash
-git checkout <base-branch> && git fetch && git pull
+git checkout <base-branch>
+git pull --ff-only
+git fetch --prune
 ```
+
+**Remote branch** — only when `deleteBranchOnMerge` is `false` and `isCrossRepository` is `false` (never delete a branch on someone else's fork):
+
+```bash
+git push origin --delete <head-branch>
+```
+
+Skip it if the branch is already gone from the remote.
+
+**Local branch** — if it exists:
+
+```bash
+git branch -D <head-branch>
+```
+
+`-D` is needed because a squash or rebase merge leaves the branch's own commits unmerged in Git's eyes. Only delete it after step 4 confirmed the PR as `MERGED`.
 
 ## 6. Confirm
-
-Show the merged state:
 
 ```bash
 git log --oneline -5
 ```
 
-Report the PR URL and the squash-merged commit to the user.
+Report the PR URL, the merge commit, which branches were deleted (local, remote, or remote by GitHub), and the branch now checked out.

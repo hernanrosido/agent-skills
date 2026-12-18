@@ -1,15 +1,21 @@
 common:
   frontmatter:
     name: pr-merge
-    description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
+    description: Merge an existing pull request (squash by default), delete its head branch on the remote unless the repository already does it on merge, delete the local branch, and switch to the up-to-date base branch. Use when asked to merge a PR, land or ship a reviewed PR, or clean up after one was merged. Does not create PRs.
+  variables:
+    ARGUMENTS: Use the user's input
+    PR_CREATE_REF: the pr-create skill
 
 platforms:
   claude:
     frontmatter:
       disable-model-invocation: false
       user-invokable: true
-      argument-hint: "[base-branch]"
+      argument-hint: "[pr-number-or-branch]"
       allowed-tools: Bash
+    variables:
+      ARGUMENTS: Use `$ARGUMENTS`
+      PR_CREATE_REF: "`/agent-skills:pr-create`"
   copilot: {}
   cursor: {}
   opencode:

@@ -15,6 +15,7 @@ agent-plugins/claude/agent-skills/
     ├── arch-diagram/SKILL.md
     ├── commit-push/SKILL.md
     ├── create-repo-from-folder/SKILL.md
+    ├── pr-create/SKILL.md
     ├── pr-merge/SKILL.md
     ├── release-notes-generator/SKILL.md
     ├── report-summary/SKILL.md
@@ -31,7 +32,8 @@ agent-plugins/claude/agent-skills/
 | `/agent-skills:arch-diagram` | Architecture diagrams from a description with the Python `diagrams` library |
 | `/agent-skills:commit-push` | Commit and push changes using conventional commits with hyper-summarized messages |
 | `/agent-skills:create-repo-from-folder` | Bootstrap a GitHub repo from the current folder with the GitHub CLI |
-| `/agent-skills:pr-merge` | Open a PR with an auto-generated description and enable auto squash-merge |
+| `/agent-skills:pr-create` | Open a PR with a conventional-commit title and a description built from its commit history |
+| `/agent-skills:pr-merge` | Merge a PR, delete its head branch (unless the repo does it on merge) and switch to the base branch |
 | `/agent-skills:release-notes-generator` | Generate a release notes document from PR commit history |
 | `/agent-skills:report-summary` | Structured Markdown summary of a report (PDF, DOCX, PPTX, XLSX, HTML) via the markitdown MCP server |
 | `/agent-skills:svg-diagram` | Hand-laid-out SVG diagrams (architecture, flow, sequence) with a Python helper kit, geometry check and visual review |
