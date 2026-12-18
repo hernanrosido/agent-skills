@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
   "description": "Agent Skills — agentic DevOps skills: conventional commit workflows and README maintenance for Claude Code",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "author": {
     "name": "hernanrosido"
   }

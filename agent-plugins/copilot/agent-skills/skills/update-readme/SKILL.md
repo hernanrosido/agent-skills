@@ -1,6 +1,6 @@
 ---
 name: update-readme
-description: Review and update the README.md file — fix grammar/typos, reword unclear sentences, and create or update the Table of Contents. Use when the README needs editing or when asked to update documentation.
+description: "Use whenever a README.md is created or changed: new sections, new components or pipelines, updated setup steps, or any request to \"update the README\" or \"update the docs\". Run it AFTER the content edits, as the finishing pass: it fixes grammar and typos, rewords unclear sentences, makes sure the README opens with an Overview, and creates or refreshes the Table of Contents so every ## and ### heading is linked. Also use it to create a README for a folder that has none."
 ---
 
 Review the README.md file and apply the following changes:
