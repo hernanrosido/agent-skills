@@ -1,41 +1,32 @@
+common:
+  frontmatter:
+    name: report-summary
+    description: Summarize a report (PDF, Word, PowerPoint, Excel, or web page) into a structured Markdown file. Reads the document through the bundled markitdown MCP server and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a report, whitepaper, paper, or document from a URL or local path.
+  variables:
+    ARGUMENTS: Use the user's input
+    MCP_TOOL: the `convert_to_markdown` tool from the `markitdown` MCP server
+
 platforms:
   claude:
     frontmatter:
-      name: report-summary
-      description: Summarize a report (PDF, Word, PowerPoint, Excel, or web page) into a structured Markdown file. Reads the document through the bundled markitdown MCP server and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a report, whitepaper, paper, or document from a URL or local path.
       disable-model-invocation: false
       user-invokable: true
-      argument-hint: "<url-or-path> [output-file]"
+      argument-hint: <url-or-path> [output-file]
       allowed-tools: Bash, Read, Write, Edit, WebFetch, mcp__plugin_agent-skills_markitdown__convert_to_markdown
+    variables:
+      ARGUMENTS: Use `$ARGUMENTS`
+      MCP_TOOL: "`mcp__plugin_agent-skills_markitdown__convert_to_markdown`"
+      MCP_SETUP: Claude Code starts it automatically when the Agent Skills plugin is enabled. If the tool is missing, check `/mcp` for a failed `markitdown` server.
   copilot:
-    frontmatter:
-      name: report-summary
-      description: Summarize a report (PDF, Word, PowerPoint, Excel, or web page) into a structured Markdown file. Reads the document through the bundled markitdown MCP server and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a report, whitepaper, paper, or document from a URL or local path.
+    variables:
+      MCP_SETUP: The Agent Skills plugin declares it in `.mcp.json`. If the tool is missing, add the same `markitdown` entry to `~/.copilot/mcp-config.json` and restart the CLI.
   cursor:
-    frontmatter:
-      name: report-summary
-      description: Summarize a report (PDF, Word, PowerPoint, Excel, or web page) into a structured Markdown file. Reads the document through the bundled markitdown MCP server and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a report, whitepaper, paper, or document from a URL or local path.
+    variables:
+      MCP_SETUP: The Agent Skills plugin declares it in `mcp.json`. If the tool is missing, enable the `markitdown` server under Cursor Settings → MCP.
   opencode:
     frontmatter:
-      name: report-summary
-      description: Summarize a report (PDF, Word, PowerPoint, Excel, or web page) into a structured Markdown file. Reads the document through the bundled markitdown MCP server and writes a bullet-, list- and table-heavy summary. Use when asked to summarize, digest, or take notes on a report, whitepaper, paper, or document from a URL or local path.
       license: MIT
       compatibility: opencode
-
-variables:
-  claude:
-    ARGUMENTS: "Use `$ARGUMENTS`"
-    MCP_TOOL: "`mcp__plugin_agent-skills_markitdown__convert_to_markdown`"
-    MCP_SETUP: "Claude Code starts it automatically when the Agent Skills plugin is enabled. If the tool is missing, check `/mcp` for a failed `markitdown` server."
-  copilot:
-    ARGUMENTS: "Use the user's input"
-    MCP_TOOL: "the `convert_to_markdown` tool from the `markitdown` MCP server"
-    MCP_SETUP: "The Agent Skills plugin declares it in `.mcp.json`. If the tool is missing, add the same `markitdown` entry to `~/.copilot/mcp-config.json` and restart the CLI."
-  cursor:
-    ARGUMENTS: "Use the user's input"
-    MCP_TOOL: "the `convert_to_markdown` tool from the `markitdown` MCP server"
-    MCP_SETUP: "The Agent Skills plugin declares it in `mcp.json`. If the tool is missing, enable the `markitdown` server under Cursor Settings → MCP."
-  opencode:
-    ARGUMENTS: "Use the user's input"
-    MCP_TOOL: "the `convert_to_markdown` tool from the `markitdown` MCP server (exposed as `markitdown_convert_to_markdown`)"
-    MCP_SETUP: "The Agent Skills plugin declares it in `opencode.json`. If the tool is missing, merge that `markitdown` entry into the `mcp` section of your project or global `opencode.json` and restart OpenCode; `opencode mcp list` shows its status."
+    variables:
+      MCP_TOOL: the `convert_to_markdown` tool from the `markitdown` MCP server (exposed as `markitdown_convert_to_markdown`)
+      MCP_SETUP: The Agent Skills plugin declares it in `opencode.json`. If the tool is missing, merge that `markitdown` entry into the `mcp` section of your project or global `opencode.json` and restart OpenCode; `opencode mcp list` shows its status.

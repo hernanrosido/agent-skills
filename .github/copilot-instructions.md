@@ -12,7 +12,7 @@
   - agent-plugins/copilot/agent-skills
   - agent-plugins/cursor/agent-skills
   - agent-plugins/opencode/agent-skills
-- Skills are authored once in `agent-plugins/source/skills/<name>/` (`SKILL.md` body + `meta.yaml` per-platform frontmatter/variables). The `skills/` folders of each target are generated — never edit them directly.
+- Skills are authored once in `agent-plugins/source/skills/<name>/` (`SKILL.md` body + `meta.yaml` with shared `common` frontmatter/variables and per-platform overrides). The `skills/` folders of each target are generated — never edit them directly.
 - Manifest locations differ by platform:
   - Claude: agent-plugins/claude/agent-skills/.claude-plugin/plugin.json
   - Copilot CLI: agent-plugins/copilot/agent-skills/plugin.json
@@ -24,7 +24,7 @@
 - The `Build skills` workflow (.github/workflows/build-skills.yml) runs on pushes to `main` touching `agent-plugins/source/**`, regenerates the platform skills, and bumps the plugin minor version. Do not bump versions by hand.
 
 ## Conventions
-- Change shared skill behavior in `agent-plugins/source/`; put platform-specific wording in `meta.yaml` variables.
+- Change shared skill behavior in `agent-plugins/source/`; put shared values in `meta.yaml` `common`, and only each platform's own keys or wording under `platforms.<name>` (`{}` when none).
 - Keep platform-specific invocation syntax correct:
   - Claude and Cursor skills are invoked with /agent-skills:<skill-name>.
   - Copilot and OpenCode skill naming follows their plugin conventions.

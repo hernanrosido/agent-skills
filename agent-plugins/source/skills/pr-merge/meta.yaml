@@ -1,23 +1,18 @@
+common:
+  frontmatter:
+    name: pr-merge
+    description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
+
 platforms:
   claude:
     frontmatter:
-      name: pr-merge
-      description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
       disable-model-invocation: false
       user-invokable: true
       argument-hint: "[base-branch]"
       allowed-tools: Bash
-  copilot:
-    frontmatter:
-      name: pr-merge
-      description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
-  cursor:
-    frontmatter:
-      name: pr-merge
-      description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
+  copilot: {}
+  cursor: {}
   opencode:
     frontmatter:
-      name: pr-merge
-      description: Create a PR with auto-generated description from commit history, enable auto squash-merge, delete the branch, and switch to the base branch. Use when asked to open a PR, merge a branch, or ship a feature branch.
       license: MIT
       compatibility: opencode

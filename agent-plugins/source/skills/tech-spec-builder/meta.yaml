@@ -1,33 +1,22 @@
+common:
+  frontmatter:
+    name: tech-spec-builder
+    description: Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture.
+  variables:
+    ARGUMENTS_SOURCE: provided by the user
+
 platforms:
   claude:
     frontmatter:
-      name: tech-spec-builder
-      description: Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture.
       disable-model-invocation: false
       user-invokable: true
-      argument-hint: "<source-folder>"
+      argument-hint: <source-folder>
       allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-  copilot:
-    frontmatter:
-      name: tech-spec-builder
-      description: Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture.
-  cursor:
-    frontmatter:
-      name: tech-spec-builder
-      description: Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture.
+    variables:
+      ARGUMENTS_SOURCE: provided via `$ARGUMENTS`
+  copilot: {}
+  cursor: {}
   opencode:
     frontmatter:
-      name: tech-spec-builder
-      description: Generate a Functional Spec document for an existing application. Use when asked to write a tech spec, functional spec, or document an application's architecture.
       license: MIT
       compatibility: opencode
-
-variables:
-  claude:
-    ARGUMENTS_SOURCE: "provided via `$ARGUMENTS`"
-  copilot:
-    ARGUMENTS_SOURCE: "provided by the user"
-  cursor:
-    ARGUMENTS_SOURCE: "provided by the user"
-  opencode:
-    ARGUMENTS_SOURCE: "provided by the user"

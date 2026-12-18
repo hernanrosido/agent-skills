@@ -10,7 +10,20 @@ Usage:
 
 Each skill under source/skills/<name>/ needs:
   SKILL.md   — body-only content, no frontmatter; use {{VAR}} for platform differences
-  meta.yaml  — per-platform frontmatter and variable substitutions
+  meta.yaml  — frontmatter and {{VAR}} values: a `common` block shared by every
+               platform, plus a `platforms.<name>` entry per platform that adds or
+               overrides keys (empty `{}` when it has none of its own)
+
+    common:
+      frontmatter: {name: ..., description: ...}
+      variables:   {VAR: "default text"}
+    platforms:
+      claude:
+        frontmatter: {allowed-tools: Bash}
+        variables:   {VAR: "claude text"}
+      copilot: {}
+
+Every skill is built for every platform in PLATFORMS.
 Any other file in the skill folder (scripts/, reference/, examples/, ...) is copied
 verbatim to every platform, without variable substitution.
 
@@ -40,6 +53,10 @@ VAR_PATTERN = re.compile(r"\{\{(\w+)\}\}")
 # Agent Skills name rule enforced by OpenCode: lowercase alphanumerics with single
 # hyphen separators, 1-64 chars, and it must match the skill's directory name
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+# Keys allowed in meta.yaml, at the top level and inside `common` / `platforms.<name>`
+META_KEYS = {"common", "platforms"}
+SECTION_KEYS = {"frontmatter", "variables"}
 
 # Source-only files that are never copied to the platform directories
 SOURCE_ONLY = {"SKILL.md", "meta.yaml"}
@@ -111,6 +128,40 @@ def validate_frontmatter(frontmatter: dict, skill: str, platform: str) -> int:
     return len(errors)
 
 
+def load_meta(meta_file: Path, skill: str) -> tuple[dict, int]:
+    """Read meta.yaml and check its shape. Returns (meta, error count)."""
+    meta = yaml.safe_load(meta_file.read_text()) or {}
+    errors = []
+
+    unknown = set(meta) - META_KEYS
+    if unknown:
+        errors.append(f"unknown top-level key(s) {sorted(unknown)}; expected {sorted(META_KEYS)}")
+
+    sections = {"common": meta.get("common") or {}}
+    platforms = meta.get("platforms") or {}
+    for name in set(platforms) - set(PLATFORMS):
+        errors.append(f"unknown platform '{name}'; expected one of {list(PLATFORMS)}")
+    sections.update({f"platforms.{k}": v or {} for k, v in platforms.items()})
+
+    for where, section in sections.items():
+        unknown = set(section) - SECTION_KEYS
+        if unknown:
+            errors.append(f"unknown key(s) {sorted(unknown)} in {where}; expected {sorted(SECTION_KEYS)}")
+
+    for error in errors:
+        print(f"  ERROR [{skill}]: meta.yaml: {error}", file=sys.stderr)
+    return meta, len(errors)
+
+
+def resolve(meta: dict, platform: str) -> tuple[dict, dict]:
+    """Merge the common block with one platform's block (platform keys win)."""
+    common = meta.get("common") or {}
+    own = (meta.get("platforms") or {}).get(platform) or {}
+    frontmatter = {**(common.get("frontmatter") or {}), **(own.get("frontmatter") or {})}
+    variables = {**(common.get("variables") or {}), **(own.get("variables") or {})}
+    return frontmatter, variables
+
+
 def build(target: str = None, skills: list = None) -> int:
     total_errors = 0
     platforms = {target: PLATFORMS[target]} if target else PLATFORMS
@@ -131,17 +182,12 @@ def build(target: str = None, skills: list = None) -> int:
             continue
 
         body = body_file.read_text()
-        meta = yaml.safe_load(meta_file.read_text())
-        common_vars = meta.get("variables", {}).get("_common", {})
-
         print(f"\n{skill_name}")
+        meta, errors = load_meta(meta_file, skill_name)
+        total_errors += errors
+
         for platform, output_dir in platforms.items():
-            platform_cfg = meta.get("platforms", {}).get(platform, {})
-            frontmatter = platform_cfg.get("frontmatter", {})
-            platform_vars = {
-                **common_vars,
-                **meta.get("variables", {}).get(platform, {}),
-            }
+            frontmatter, platform_vars = resolve(meta, platform)
 
             total_errors += validate_frontmatter(frontmatter, skill_name, platform)
             rendered_body, errors = apply_variables(body, platform_vars, skill_name, platform)

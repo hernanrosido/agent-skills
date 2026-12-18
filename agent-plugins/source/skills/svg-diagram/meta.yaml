@@ -1,41 +1,27 @@
+common:
+  frontmatter:
+    name: svg-diagram
+    description: Draw architecture, flow, pipeline, before/after and sequence diagrams as hand-laid-out SVG with a small Python helper library, then validate the file, render it to PNG and inspect the image to fix overlapping or clipped labels. Use when asked for a diagram, flowchart or sequence diagram as SVG, or to fix glitches in an existing SVG diagram.
+  variables:
+    SKILL_DIR: <skill-dir>
+    SKILL_DIR_NOTE: "\n`<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.\n"
+    VIEW_IMAGE: Open the PNG with your file-viewing tool and look at what was actually rendered. If this environment cannot display images, tell the user the visual check was skipped and rely on the geometry report.
+
 platforms:
   claude:
     frontmatter:
-      name: svg-diagram
       description: Draw architecture, flow, pipeline, before/after and sequence diagrams as hand-laid-out SVG with a small Python helper library, then validate the file, render it to PNG and inspect the image to fix overlapping or clipped labels. Use when asked for a diagram, flowchart, sequence diagram, or architecture or pipeline drawing as SVG (for an HTML page, a README or documentation), or to fix glitches in an existing SVG diagram.
       disable-model-invocation: false
       user-invokable: true
       argument-hint: "[what to draw] [output path]"
       allowed-tools: Read, Write, Edit, Bash
-  copilot:
-    frontmatter:
-      name: svg-diagram
-      description: Draw architecture, flow, pipeline, before/after and sequence diagrams as hand-laid-out SVG with a small Python helper library, then validate the file, render it to PNG and inspect the image to fix overlapping or clipped labels. Use when asked for a diagram, flowchart or sequence diagram as SVG, or to fix glitches in an existing SVG diagram.
-  cursor:
-    frontmatter:
-      name: svg-diagram
-      description: Draw architecture, flow, pipeline, before/after and sequence diagrams as hand-laid-out SVG with a small Python helper library, then validate the file, render it to PNG and inspect the image to fix overlapping or clipped labels. Use when asked for a diagram, flowchart or sequence diagram as SVG, or to fix glitches in an existing SVG diagram.
+    variables:
+      SKILL_DIR: ${CLAUDE_SKILL_DIR}
+      SKILL_DIR_NOTE: ""
+      VIEW_IMAGE: Open the PNG with the Read tool (it displays images) and look at what was actually rendered.
+  copilot: {}
+  cursor: {}
   opencode:
     frontmatter:
-      name: svg-diagram
-      description: Draw architecture, flow, pipeline, before/after and sequence diagrams as hand-laid-out SVG with a small Python helper library, then validate the file, render it to PNG and inspect the image to fix overlapping or clipped labels. Use when asked for a diagram, flowchart or sequence diagram as SVG, or to fix glitches in an existing SVG diagram.
       license: MIT
       compatibility: opencode
-
-variables:
-  claude:
-    SKILL_DIR: "${CLAUDE_SKILL_DIR}"
-    SKILL_DIR_NOTE: ""
-    VIEW_IMAGE: "Open the PNG with the Read tool (it displays images) and look at what was actually rendered."
-  copilot:
-    SKILL_DIR: "<skill-dir>"
-    SKILL_DIR_NOTE: "\n`<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.\n"
-    VIEW_IMAGE: "Open the PNG with your file-viewing tool and look at what was actually rendered. If this environment cannot display images, tell the user the visual check was skipped and rely on the geometry report."
-  cursor:
-    SKILL_DIR: "<skill-dir>"
-    SKILL_DIR_NOTE: "\n`<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.\n"
-    VIEW_IMAGE: "Open the PNG with your file-viewing tool and look at what was actually rendered. If this environment cannot display images, tell the user the visual check was skipped and rely on the geometry report."
-  opencode:
-    SKILL_DIR: "<skill-dir>"
-    SKILL_DIR_NOTE: "\n`<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.\n"
-    VIEW_IMAGE: "Open the PNG with your file-viewing tool and look at what was actually rendered. If this environment cannot display images, tell the user the visual check was skipped and rely on the geometry report."

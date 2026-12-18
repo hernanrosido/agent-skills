@@ -1,37 +1,24 @@
+common:
+  frontmatter:
+    name: release-notes-generator
+    description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+  variables:
+    ARGUMENTS: Use the user's input
+    COMMIT_PUSH_REF: the commit-push skill
+
 platforms:
   claude:
     frontmatter:
-      name: release-notes-generator
-      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
       disable-model-invocation: false
       user-invokable: true
-      argument-hint: "<pr-number-or-branch>"
+      argument-hint: <pr-number-or-branch>
       allowed-tools: Bash, Read, Write, Edit
-  copilot:
-    frontmatter:
-      name: release-notes-generator
-      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
-  cursor:
-    frontmatter:
-      name: release-notes-generator
-      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
+    variables:
+      ARGUMENTS: Use `$ARGUMENTS`
+      COMMIT_PUSH_REF: "`/agent-skills:commit-push`"
+  copilot: {}
+  cursor: {}
   opencode:
     frontmatter:
-      name: release-notes-generator
-      description: Generate a release notes document from PR commit history. Use when asked to write release notes, a changelog, or summarize changes for a release.
       license: MIT
       compatibility: opencode
-
-variables:
-  claude:
-    ARGUMENTS: "Use `$ARGUMENTS`"
-    COMMIT_PUSH_REF: "`/agent-skills:commit-push`"
-  copilot:
-    ARGUMENTS: "Use the user's input"
-    COMMIT_PUSH_REF: "the commit-push skill"
-  cursor:
-    ARGUMENTS: "Use the user's input"
-    COMMIT_PUSH_REF: "the commit-push skill"
-  opencode:
-    ARGUMENTS: "Use the user's input"
-    COMMIT_PUSH_REF: "the commit-push skill"
