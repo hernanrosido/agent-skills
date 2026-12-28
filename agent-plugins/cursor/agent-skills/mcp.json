@@ -2,7 +2,13 @@
   "mcpServers": {
     "markitdown": {
       "command": "uvx",
-      "args": ["markitdown-mcp"]
+      "args": [
+        "--with",
+        "markitdown[all]==0.1.10",
+        "--with",
+        "azure-ai-contentunderstanding==1.2.0b3",
+        "markitdown-mcp==0.0.1a9"
+      ]
     }
   }
 }

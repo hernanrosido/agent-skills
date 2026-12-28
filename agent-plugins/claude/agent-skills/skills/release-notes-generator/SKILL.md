@@ -4,7 +4,7 @@ description: Generate a release notes document from PR commit history. Use when 
 disable-model-invocation: false
 user-invokable: true
 argument-hint: "<pr-number-or-branch>"
-allowed-tools: Bash, Read, Write, Edit
+allowed-tools: Read, Write, Edit, Bash(git log:*), Bash(git tag:*), Bash(git describe:*), Bash(gh pr view:*)
 ---
 
 # Release Notes Generator
@@ -91,4 +91,4 @@ Write a file called `RELEASE-NOTES.md` in the repository root with this structur
 
 ## 5. Final action
 
-Once the release notes are written, invoke `/agent-skills:commit-push` to commit the changes.
+Once the release notes are written, tell the user they can run `/agent-skills:commit-push` to commit and push them. Do not commit or push yourself.

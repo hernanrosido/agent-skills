@@ -7,6 +7,9 @@ compatibility: opencode
 
 # Create GitHub Repo From Current Folder
 
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
+
 ## Purpose
 
 Turn the current directory into a publish-ready repository by:
@@ -74,11 +77,24 @@ echo "# $(basename "$PWD")" > README.md
 
 Optionally include a one-line intent directly under the title.
 
-### 5. Create The First Commit (Required For --push)
+### 5. Stage, Check For Secrets, Then Commit (Required For --push)
+
+Everything staged here is published, so check it before the first commit:
 
 ```bash
+[ -f .gitignore ] || echo "WARNING: no .gitignore"
 git add -A
+git status --porcelain
+```
 
+1. **No `.gitignore`:** tell the user and offer to create one for the project's language before going further.
+2. **Sensitive file names.** If any staged path matches `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`, `id_ed25519*`, `*.tfstate*`, `*.tfvars` (except `*.tfvars.example`), `credentials*`, `secrets.*` or `.npmrc`/`.pypirc`, unstage it with `git restore --staged <file>`, suggest adding it to `.gitignore`, and tell the user.
+3. **Secret scan.** If `gitleaks` is installed, run `gitleaks git --staged --no-banner --redact`. Otherwise search the staged content yourself (`git diff --cached`) for private key blocks (`-----BEGIN ... PRIVATE KEY-----`), cloud keys (`AKIA[0-9A-Z]{16}`), tokens (`ghp_`, `github_pat_`, `xox[bp]-`, `sk-`, `glpat-`), connection strings with passwords, and `password=`/`secret=`/`token=` assignments with literal values.
+4. **If anything is found, stop.** Do not commit or create the repository. Show the user the file and line (with the value masked) and ask how to proceed.
+
+Only when the check is clean:
+
+```bash
 git commit -m "chore: initial commit" || echo "No new changes to commit"
 ```
 
@@ -109,12 +125,7 @@ git branch -M main
 
 ### Error: --push enabled but no commits found
 
-Fix:
-
-```bash
-git add -A
-git commit -m "chore: initial commit"
-```
+Fix: run step 5 (stage, check for secrets, then commit).
 
 If repository is empty:
 
@@ -136,6 +147,7 @@ gh auth status
 ## Safe Defaults
 
 - Prefer `--private` unless user explicitly asks for public visibility
+- Never skip the secret check in step 5, even on the fast path
 - Use `main` as default branch
 - Use concise conventional commit message for initial commit
 
@@ -148,6 +160,7 @@ git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init
 git branch -M main
 [ -f README.md ] || echo "# $(basename "$PWD")" > README.md
 git add -A
+# stop here and run the step 5 checks; continue only if they are clean
 git commit -m "chore: initial commit" || true
 gh repo create "$(basename "$PWD")" --source=. --remote=origin --push --private
 ```

@@ -82,7 +82,7 @@ python3 <skill-dir>/scripts/check_svg.py page.html --aria "<aria-label of the sv
 
 It reports: malformed XML, duplicate ids, missing markers, no `viewBox`, glyphs that render badly (circled numbers above 9), collapsed spaces; and, with Playwright, real text geometry from `getBBox()`: text outside the canvas, text overflowing or touching its box border, text crossing another box's border, text overlapping text, boxes touching the border of the panel around them. Exit code 1 means issues. Then it writes a 2x PNG.
 
-If Playwright is missing it falls back to a Chrome binary, `cairosvg` or `rsvg-convert` for the PNG (no geometry). To get the full check: `pip install playwright && playwright install chromium`. On Linux, if Chromium fails with a missing `libnss3.so` or `libnspr4.so`, run `playwright install-deps chromium` (needs sudo) or ask the user to.
+If Playwright is missing it falls back to a Chrome binary, `cairosvg` or `rsvg-convert` for the PNG (no geometry). To get the full check: `pip install playwright==1.66.1 && playwright install chromium`. On Linux, if Chromium fails with a missing `libnss3.so` or `libnspr4.so`, run `playwright install-deps chromium` (needs sudo) or ask the user to.
 
 ### 5. Visual review
 

@@ -7,6 +7,9 @@ description: Merge an existing pull request (squash by default), delete its head
 
 Merge an existing pull request, delete its head branch, and switch back to the base branch. This skill never creates a PR: to open one, use the pr-create skill.
 
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
+
 ## 1. Identify the PR
 
 Use the user's input as the PR number, URL or head branch name, if one was given. Otherwise use the PR of the current branch. Read its state:

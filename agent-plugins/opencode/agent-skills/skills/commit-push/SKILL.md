@@ -7,6 +7,9 @@ compatibility: opencode
 
 # Git Commit & Push
 
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
+
 ## 1. Analyze Changes
 
 Run these git commands to understand the changes:
@@ -78,12 +81,28 @@ Fix: correct build context                                   ← missing scope, 
 refactor(iac): simplify terraform backend bootstrap logic.   ← trailing period
 ```
 
-## 3. Execute Commit
+## 3. Stage Files and Check for Secrets
+
+Never stage with `git add -A` or `git add .`. Stage the files that belong to this change by name:
+
+```bash
+git status --porcelain
+git add <file1> <file2> ...
+git diff --cached --stat
+```
+
+Before committing, check what is staged:
+
+1. **Sensitive file names.** If any staged path matches `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`, `id_ed25519*`, `*.tfstate*`, `*.tfvars` (except `*.tfvars.example`), `credentials*`, `secrets.*` or `.npmrc`/`.pypirc`, unstage it with `git restore --staged <file>` and tell the user.
+2. **Secret scan.** If `gitleaks` is installed, run `gitleaks git --staged --no-banner --redact`. Otherwise search the staged diff yourself (`git diff --cached`) for private key blocks (`-----BEGIN ... PRIVATE KEY-----`), cloud keys (`AKIA[0-9A-Z]{16}`), tokens (`ghp_`, `github_pat_`, `xox[bp]-`, `sk-`, `glpat-`), connection strings with passwords, and `password=`/`secret=`/`token=` assignments with literal values.
+3. **If anything is found, stop.** Do not commit or push. Show the user the file and line (with the value masked) and ask how to proceed.
+
+## 4. Execute Commit
 
 Use HEREDOC for multi-line commits:
 
 ```bash
-git add -A && git commit -m "$(cat <<'EOF'
+git commit -m "$(cat <<'EOF'
 feat(scope): short description
 
 - Clarifying comment 1
@@ -95,10 +114,10 @@ EOF
 For single-line commits:
 
 ```bash
-git add -A && git commit -m "fix(scope): short description"
+git commit -m "fix(scope): short description"
 ```
 
-## 4. Confirm
+## 5. Confirm
 
 Show the committed changes:
 
@@ -106,7 +125,7 @@ Show the committed changes:
 git log -1 --stat
 ```
 
-## 5. Push to Remote
+## 6. Push to Remote
 
 ```bash
 git push origin HEAD

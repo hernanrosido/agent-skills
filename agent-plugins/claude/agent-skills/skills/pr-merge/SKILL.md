@@ -1,15 +1,18 @@
 ---
 name: pr-merge
 description: Merge an existing pull request (squash by default), delete its head branch on the remote unless the repository already does it on merge, delete the local branch, and switch to the up-to-date base branch. Use when asked to merge a PR, land or ship a reviewed PR, or clean up after one was merged. Does not create PRs.
-disable-model-invocation: false
+disable-model-invocation: true
 user-invokable: true
 argument-hint: "[pr-number-or-branch]"
-allowed-tools: Bash
+allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git checkout:*), Bash(git pull:*), Bash(git branch:*), Bash(git log:*), Bash(git push origin --delete:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh pr merge:*)
 ---
 
 # PR Merge
 
 Merge an existing pull request, delete its head branch, and switch back to the base branch. This skill never creates a PR: to open one, use `/agent-skills:pr-create`.
+
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
 
 ## 1. Identify the PR
 

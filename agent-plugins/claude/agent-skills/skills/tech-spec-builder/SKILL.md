@@ -4,7 +4,7 @@ description: Generate a Functional Spec document for an existing application. Us
 disable-model-invocation: false
 user-invokable: true
 argument-hint: "<source-folder>"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 
 # Functional Spec Builder

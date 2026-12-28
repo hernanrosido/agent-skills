@@ -26,4 +26,4 @@ Review the README.md file and apply the following changes:
 
 ## Final action
 
-Once edits are complete, invoke `/agent-skills:commit-push` to commit the changes with a suitable commit message.
+Once edits are complete, summarize what changed and tell the user they can run `/agent-skills:commit-push` to commit and push it. Do not commit or push yourself.

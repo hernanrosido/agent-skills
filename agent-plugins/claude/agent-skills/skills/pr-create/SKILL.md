@@ -1,15 +1,18 @@
 ---
 name: pr-create
 description: Open a pull request for the current branch with a conventional-commit title and a description built from its commit history (summary, changes grouped by type, test plan). Pushes the branch if needed and reuses an open PR instead of duplicating it. Use when asked to open, create or raise a PR. Does not merge it.
-disable-model-invocation: false
+disable-model-invocation: true
 user-invokable: true
 argument-hint: "[base-branch]"
-allowed-tools: Bash
+allowed-tools: Bash(git status:*), Bash(git branch:*), Bash(git fetch:*), Bash(git log:*), Bash(git push:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr create:*)
 ---
 
 # PR Create
 
 Open a pull request for the current branch, with a title and description built from its conventional-commit history. This skill only opens the PR: it never merges it. To merge it later, use `/agent-skills:pr-merge`.
+
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
 
 ## 1. Determine Branches
 
