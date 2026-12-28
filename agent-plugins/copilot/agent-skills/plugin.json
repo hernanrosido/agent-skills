@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
   "description": "Agent Skills — agentic DevOps skills: conventional commit workflows, README maintenance, and tech spec generation for GitHub Copilot CLI",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "author": {
     "name": "hernanrosido"
   },

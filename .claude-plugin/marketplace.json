@@ -11,7 +11,7 @@
       "name": "agent-skills",
       "source": "./agent-plugins/claude/agent-skills",
       "description": "Agent Skills — agentic DevOps skills",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "keywords": ["devops", "git", "commit", "readme", "conventional-commits"]
     }
   ]

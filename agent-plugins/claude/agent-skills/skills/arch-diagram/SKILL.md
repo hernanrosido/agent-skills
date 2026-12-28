@@ -139,7 +139,7 @@ class Frame(Cluster):
     """Invisible outer cluster that carries the signature bottom-right."""
 
     def __init__(self):
-        super().__init__("Powered by Hernan Rosido", graph_attr={
+        super().__init__("Powered by Agent Skills · @hernanrosido", graph_attr={
             "pencolor": "transparent", "bgcolor": "transparent",
             "labelloc": "b", "labeljust": "r", "fontsize": FONT["node"], "margin": "4",
         })
@@ -181,7 +181,7 @@ def check_layout(diagram, gap=int(FONT["edge"])) -> None:
     objs = layout["objects"]
     boxes = []
     for o in objs:
-        if o["name"].startswith("cluster") and o.get("label") != "Powered by Hernan Rosido":
+        if o["name"].startswith("cluster") and o.get("label") != "Powered by Agent Skills · @hernanrosido":
             x0, y0, x1, y1 = map(float, o["bb"].split(","))
             lx, ly = map(float, o["lp"].split(","))
             hw, hh = float(o["lwidth"]) * 36, float(o["lheight"]) * 36
@@ -434,7 +434,7 @@ Check the rendered image against every item:
 4. **Arrowheads**: each arrowhead visibly ends at its target node, at the icon or the edge of its label block, never on top of label text.
 5. **Cluster boundaries**: no node label, icon or edge label spills over a cluster border. No connector runs along a cluster border or title: a line close to a group's edge looks like it belongs to that group.
 6. **No clipping**: no truncated node text, no label cut off at the image edge.
-7. **Title and signature**: the title is centred at the top; "Powered by Hernan Rosido" is at the bottom right; neither is overlapped.
+7. **Title and signature**: the title is centred at the top; "Powered by Agent Skills · @hernanrosido" is at the bottom right; neither is overlapped.
 
 For each failed item, name the problem and its location, apply the matching fix, re-render, and look at the image again:
 
