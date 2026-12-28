@@ -49,19 +49,15 @@ Install through the in-editor plugin manager — no terminal commands required.
 
 1. **Open the plugin manager.** In the Claude chat input, type `/plugin` and submit (or use **Customize → Manage plugins**).
 
-   ![Type /plugin in the Claude chat input](assets/screenshots/01-open-plugin-manager.png)
 
 2. **Add the marketplace.** Switch to the **Marketplaces** tab, paste `hernanrosido/agent-skills` into the **GitHub repo, URL, or path…** field, then click **Add**. It registers as **hernanrosido**.
 
-   ![Add hernanrosido/agent-skills on the Marketplaces tab](assets/screenshots/02-add-marketplace.png)
 
 3. **Install the plugin.** Switch to the **Plugins** tab. Under **AVAILABLE**, find **agent-skills** and click **Install**.
 
-   ![Install agent-skills from the Plugins tab](assets/screenshots/03-install-plugin.png)
 
 4. **Choose a scope.** Review the trust notice, then pick where to install:
 
-   ![Trust notice and install scope options](assets/screenshots/04-choose-scope.png)
 
    | Option | Effect |
    |--------|--------|
@@ -71,7 +67,6 @@ Install through the in-editor plugin manager — no terminal commands required.
 
 5. **Restart Claude.** When prompted with *Restart Claude to apply plugin changes*, click **Restart**. The plugin then appears under **INSTALLED** as **agent-skills@hernanrosido**, with a toggle to enable or disable it.
 
-   ![Restart Claude to apply, plugin shows under Installed](assets/screenshots/05-restart.png)
 
 ### From this GitHub marketplace
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`tools` (Agent Skills) is a monorepo of custom development tools built for Hernan Rosido. Each tool lives in its own top-level folder; new tools get a new folder (and, if needed, their own workflow under `.github/workflows/` scoped to that folder's paths).
+`agent-skills` is Hernan Rosido's plugin of agentic DevOps skills for Claude Code, GitHub Copilot CLI, Cursor and OpenCode.
 
 | Folder | Tool |
 |--------|------|
