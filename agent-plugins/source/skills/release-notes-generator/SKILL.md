@@ -82,4 +82,4 @@ Write a file called `RELEASE-NOTES.md` in the repository root with this structur
 
 ## 5. Final action
 
-Once the release notes are written, invoke {{COMMIT_PUSH_REF}} to commit the changes.
+Once the release notes are written, tell the user they can run {{COMMIT_PUSH_REF}} to commit and push them. Do not commit or push yourself.

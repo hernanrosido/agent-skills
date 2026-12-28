@@ -12,7 +12,7 @@ platforms:
       disable-model-invocation: false
       user-invokable: true
       argument-hint: <pr-number-or-branch>
-      allowed-tools: Bash, Read, Write, Edit
+      allowed-tools: Read, Write, Edit, Bash(git log:*), Bash(git tag:*), Bash(git describe:*), Bash(gh pr view:*)
     variables:
       ARGUMENTS: Use `$ARGUMENTS`
       COMMIT_PUSH_REF: "`/agent-skills:commit-push`"

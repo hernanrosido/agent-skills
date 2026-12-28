@@ -27,14 +27,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml==6.0.5
 
       - name: Build platform skills
         run: python3 agent-plugins/source/build.py
@@ -88,9 +88,11 @@ jobs:
 
       - name: Commit and push
         if: steps.version.outputs.new != ''
+        env:
+          NEW_VERSION: ${{ steps.version.outputs.new }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(plugins): build skills and bump to v${{ steps.version.outputs.new }}"
+          git commit -m "chore(plugins): build skills and bump to v${NEW_VERSION}"
           git pull --rebase origin main
           git push origin HEAD:main

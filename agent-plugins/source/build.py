@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build platform-specific SKILL.md files from source.
+Build platform-specific SKILL.md files and MCP config files from source.
 
 Usage:
     python agent-plugins/source/build.py                                          # all platforms, all skills
@@ -27,10 +27,25 @@ Every skill is built for every platform in PLATFORMS.
 Any other file in the skill folder (scripts/, reference/, examples/, ...) is copied
 verbatim to every platform, without variable substitution.
 
+source/mcp.yaml holds the bundled MCP servers with the same common/platforms shape,
+and every server is built into every platform's MCP config file (see MCP_PLATFORMS).
+Platforms with no keys of their own (claude, cursor) can be omitted; copilot needs
+`type` and `tools`, opencode needs `type` and `enabled`:
+
+    servers:
+      markitdown:
+        common:     {command: uvx, args: [...]}
+        platforms:
+          copilot:  {type: stdio, tools: ["*"]}
+          opencode: {type: local, enabled: true}
+
+MCP files are rebuilt on every run, including runs filtered with -skills.
+
 Requires: pip install pyyaml
 """
 
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -47,6 +62,29 @@ PLATFORMS = {
     "cursor":   PLUGINS_ROOT / "cursor/agent-skills/skills",
     "opencode": PLUGINS_ROOT / "opencode/agent-skills/skills",
 }
+
+MCP_SOURCE = Path(__file__).parent / "mcp.yaml"
+
+# Each platform's MCP config file: where it goes, the key that holds the servers,
+# fixed top-level fields written before it, whether `command` + `args` are joined
+# into a single `command` array (OpenCode), and the keys every server must have
+# for that platform once `common` and `platforms.<name>` are merged. Every server
+# is built for every platform; a platform with no keys of its own can be omitted
+# from mcp.yaml, but one with required keys must set them.
+MCP_PLATFORMS = {
+    "claude":   {"path": PLUGINS_ROOT / "claude/agent-skills/.mcp.json",      "root": "mcpServers"},
+    "copilot":  {"path": PLUGINS_ROOT / "copilot/agent-skills/.mcp.json",     "root": "mcpServers",
+                 "required": ("type", "tools")},
+    "cursor":   {"path": PLUGINS_ROOT / "cursor/agent-skills/mcp.json",       "root": "mcpServers"},
+    "opencode": {"path": PLUGINS_ROOT / "opencode/agent-skills/opencode.json", "root": "mcp",
+                 "header": {"$schema": "https://opencode.ai/config.json"},
+                 "command_array": True,
+                 "required": ("type", "enabled")},
+}
+MCP_KEYS = {"servers"}
+MCP_SERVER_KEYS = {"common", "platforms"}
+# Written first, in this order; any other key follows in source order
+MCP_KEY_ORDER = ("type", "command", "args")
 
 VAR_PATTERN = re.compile(r"\{\{(\w+)\}\}")
 
@@ -162,6 +200,65 @@ def resolve(meta: dict, platform: str) -> tuple[dict, dict]:
     return frontmatter, variables
 
 
+def render_mcp_server(config: dict, fmt: dict) -> dict:
+    """Shape one merged server entry for a platform's MCP file."""
+    config = dict(config)
+    if fmt.get("command_array"):
+        config["command"] = [config["command"], *config.pop("args", [])]
+    ordered = {k: config.pop(k) for k in MCP_KEY_ORDER if k in config}
+    return {**ordered, **config}
+
+
+def build_mcp(platforms: list) -> int:
+    """Write each platform's MCP config file from source/mcp.yaml."""
+    if not MCP_SOURCE.exists():
+        return 0
+    source = yaml.safe_load(MCP_SOURCE.read_text()) or {}
+    errors = []
+
+    unknown = set(source) - MCP_KEYS
+    if unknown:
+        errors.append(f"unknown top-level key(s) {sorted(unknown)}; expected {sorted(MCP_KEYS)}")
+    servers = source.get("servers") or {}
+    for name, server in servers.items():
+        server = server or {}
+        unknown = set(server) - MCP_SERVER_KEYS
+        if unknown:
+            errors.append(f"{name}: unknown key(s) {sorted(unknown)}; expected {sorted(MCP_SERVER_KEYS)}")
+        for platform in set(server.get("platforms") or {}) - set(MCP_PLATFORMS):
+            errors.append(f"{name}: unknown platform '{platform}'; expected one of {list(MCP_PLATFORMS)}")
+
+    print("\nmcp")
+    outputs = {}
+    for platform in platforms:
+        fmt = MCP_PLATFORMS[platform]
+        entries = {}
+        for name, server in servers.items():
+            server = server or {}
+            common = server.get("common") or {}
+            own = (server.get("platforms") or {}).get(platform) or {}
+            config = {**common, **own}
+            missing = [k for k in ("command", *fmt.get("required", ())) if k not in config]
+            if missing:
+                where = "common" if "command" in missing else f"platforms.{platform}"
+                keys = ", ".join(f"`{k}`" for k in missing)
+                errors.append(f"{name}/{platform}: missing {keys} (set it under {where})")
+                continue
+            entries[name] = render_mcp_server(config, fmt)
+        outputs[platform] = {**fmt.get("header", {}), fmt["root"]: entries}
+
+    for error in errors:
+        print(f"  ERROR [mcp]: mcp.yaml: {error}", file=sys.stderr)
+    if errors:
+        return len(errors)
+
+    for platform, data in outputs.items():
+        path = MCP_PLATFORMS[platform]["path"]
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        print(f"  → {platform}: {path.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def build(target: str = None, skills: list = None) -> int:
     total_errors = 0
     platforms = {target: PLATFORMS[target]} if target else PLATFORMS
@@ -212,6 +309,8 @@ def build(target: str = None, skills: list = None) -> int:
             out_path.write_text(content)
             print(f"  → {platform}: {out_path.relative_to(REPO_ROOT)}")
 
+    total_errors += build_mcp(list(platforms))
+
     if total_errors:
         print(f"\n{total_errors} error(s) found. Fix them before committing.", file=sys.stderr)
 
@@ -221,7 +320,7 @@ def build(target: str = None, skills: list = None) -> int:
 if __name__ == "__main__":
     available_skills = [d.name for d in sorted(SOURCE_DIR.iterdir()) if d.is_dir()]
 
-    parser = argparse.ArgumentParser(description="Build platform-specific SKILL.md files from source.")
+    parser = argparse.ArgumentParser(description="Build platform-specific SKILL.md files and MCP configs from source.")
     parser.add_argument("-target", choices=PLATFORMS.keys(), metavar="PLATFORM",
                         help=f"Platform to build for: {', '.join(PLATFORMS)}. Omit for all.")
     parser.add_argument("-skills", nargs="+", metavar="SKILL",

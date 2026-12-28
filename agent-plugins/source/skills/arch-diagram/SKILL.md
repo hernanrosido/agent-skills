@@ -2,6 +2,9 @@
 
 Generate an architecture diagram as a Python script using the `diagrams` library, render it to PNG and SVG, then look at the rendered image and fix what is wrong before delivering it.
 
+
+Run each shell command as its own call: do not chain commands with `&&`, `;` or `|`, and do not use `cd` first (pass paths instead). The permission rules match single commands, so a chain gets blocked.
+
 ## Arguments
 
 {{ARGUMENTS}} — optional. Either:
@@ -88,7 +91,7 @@ Write the script following this exact template. Copy everything above `with Diag
 """
 Generates <name>.png and <name>.svg — <one-line description>.
 
-    pip install diagrams
+    pip install diagrams==0.26.0
     apt install graphviz   # or: brew install graphviz
     python <relative-path-to-script>.py
 """
@@ -245,7 +248,7 @@ What the template does (do not "fix" these back):
 - **Proportional fonts**: node, edge, cluster and title sizes are fixed ratios of the icon box (17 / 15 / 19 / 28 % of 1.4 in). Never edit a single size. If text looks small, the diagram is too large: prune it. Only if the user asks for different proportions, change the ratios together.
 - **Icon on top, label below, no gap**: `imagepos="tc"` pins the icon to the top of its node, and `_fit_label` sizes each node to icon + label lines. The library's own sizing assumes 13pt text, so without it labels overlap icons or float far below them.
 - **Elbow connectors with inline labels**: Graphviz `ortho` routing cannot place edge labels (they drift away or land on other lines). `link()` turns each label into a small text node on the line, so the connector stays elbow-shaped and the label sits inside it. The label → target segment is weighted so the label lines up with its target: the arrow enters straight, at the icon, and any elbow happens before the label. Fan-out (`dst` as a list) shares one label.
-- **Automated layout check**: `check_layout()` reads Graphviz's own layout coordinates. It exits 1, listing each problem, when a connector runs along a cluster border (closer than the edge font size), crosses a cluster title, or starts/ends on a node's label text. The PostToolUse hook reports that exit as a failed build, so a defective layout never goes unnoticed.
+- **Automated layout check**: `check_layout()` reads Graphviz's own layout coordinates. It exits 1, listing each problem, when a connector runs along a cluster border (closer than the edge font size), crosses a cluster title, or starts/ends on a node's label text. `render.py` reports that exit as a failed build (exit code 1), so a defective layout never goes unnoticed.
 - **No `size` / `ratio`**: they shrink the whole drawing, fonts included. The diagram takes its natural size; `dpi="150"` keeps it crisp.
 - **Self-contained SVG**: Graphviz writes icons into the SVG as absolute paths to the local `diagrams` install. `embed_svg_icons` inlines them so the SVG works on documentation sites.
 
@@ -281,99 +284,19 @@ What the template does (do not "fix" these back):
 - Minimize bends and crossings by reducing edge count before changing spacing
 - Tune spacing only after relation pruning
 
-### 4. Ensure the Hook is Set Up
+### 4. Rendering: the bundled script, no hooks
+{{SKILL_DIR_NOTE}}
+This skill renders with its own script, `{{SKILL_DIR}}/scripts/render.py`. Run it yourself after **every** write or edit of the diagram script (step 6). It runs the script only if it imports the `diagrams` library, with a timeout, from the script's folder, then checks that a PNG and an SVG were written and that the SVG has no local icon paths left.
 
-Check whether `.claude/hooks/build-arch-diagram.py` exists at the project root.
-
-**If missing, or if it is the older version that matches scripts with a regex (no `DIAGRAM_DIRS` line)**, write it with exactly this content:
-
-```python
-#!/usr/bin/env python3
-"""PostToolUse hook: re-render a diagram when a script in an allowed folder is written or edited.
-
-Only runs scripts that sit directly inside one of DIAGRAM_DIRS (relative to the
-project root, after resolving symlinks and ..) and that import the diagrams library.
-"""
-import json
-import os
-import subprocess
-import sys
-from pathlib import Path
-
-DIAGRAM_DIRS = ["img"]  # add custom output folders here, relative to the project root
-
-data = json.load(sys.stdin)
-file_path = data.get("tool_input", {}).get("file_path", "")
-root = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd", "")
-if not file_path or not root:
-    sys.exit(0)
-
-root = Path(root).resolve()
-script = Path(file_path)
-if not script.is_absolute():
-    script = root / script
-script = script.resolve()
-
-allowed = {(root / d).resolve() for d in DIAGRAM_DIRS}
-if script.suffix != ".py" or script.parent not in allowed or not script.is_file():
-    sys.exit(0)
-if "from diagrams import" not in script.read_text(errors="ignore"):
-    sys.exit(0)
-
-try:
-    result = subprocess.run(
-        [sys.executable, str(script)],
-        cwd=script.parent,
-        capture_output=True,
-        text=True,
-        timeout=55,
-    )
-except subprocess.TimeoutExpired:
-    print(f"Diagram build timed out: {script}", file=sys.stderr)
-    sys.exit(2)
-
-if result.returncode != 0:
-    print(result.stderr or result.stdout, file=sys.stderr)
-    sys.exit(2)
-```
-
-If the diagram is written somewhere other than `img/` at the repository root (a custom folder from {{ARGUMENTS}} or the user), add that folder's path relative to the project root to `DIAGRAM_DIRS` (e.g. `["img", "services/api/img"]`). Do not widen the check in any other way — no wildcards, no parent folders, no regexes.
-
-**Then** check `.claude/settings.json`. If it does not already contain a `PostToolUse` hook that invokes `build-arch-diagram.py`, add this entry (merging into any existing `PostToolUse` array rather than overwriting):
-
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/build-arch-diagram.py",
-            "timeout": 60,
-            "statusMessage": "Building architecture diagram..."
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-Skip this step if the hook entry is already present.
-
-Hook robustness guidance:
-- Prefer `${CLAUDE_PROJECT_DIR}` when available.
-- If `${CLAUDE_PROJECT_DIR}` is unavailable in this environment, resolve the hook path from the workspace root.
-- If neither path is resolvable, fail gracefully with a single clear warning and continue without repeated noisy errors.
+- Do not install hooks, and do not change `.claude/settings.json` or any other agent configuration to automate rendering.
+- If the project has `.claude/hooks/build-arch-diagram.py` or a `PostToolUse` entry for it (left by an older version of this skill), tell the user it is no longer needed and can be removed. Do not remove it yourself.
 
 ### 5. Verify Dependencies
 
 Run:
 
 ```bash
-python3 -c "import diagrams" 2>/dev/null && echo "diagrams OK" || echo "MISSING: pip install diagrams"
+python3 -c "import diagrams" 2>/dev/null && echo "diagrams OK" || echo "MISSING: pip install diagrams==0.26.0"
 which dot >/dev/null 2>&1 && echo "graphviz OK" || echo "MISSING: apt install graphviz  # macOS: brew install graphviz"
 ```
 
@@ -382,7 +305,7 @@ If `diagrams` is missing:
 - Install Python dependencies in the active virtual environment only (never system-wide), for example:
 
 ```bash
-python3 -m pip install diagrams
+python3 -m pip install diagrams==0.26.0
 ```
 
 - Re-run the dependency check after installation.
@@ -395,19 +318,15 @@ Do not silently stop when dependencies are missing. Always ask for confirmation 
 
 ### 6. Run the Script
 
-The PostToolUse hook fires automatically after the Write/Edit that saved the script. On first run (hook not yet active), invoke manually:
+After every write or edit of the diagram script, render it with the bundled script:
 
 ```bash
-python3 <path-to-script>.py
+python3 {{SKILL_DIR}}/scripts/render.py <path-to-script>.py
 ```
 
-Confirm both `<name>.png` and `<name>.svg` exist at the expected path, and that the SVG has no local file references left:
+Exit code 0 means both `<name>.png` and `<name>.svg` were written and the SVG has its icons embedded. Exit code 1 means a layout or output check failed; exit code 2 means the script was refused, crashed or timed out.
 
-```bash
-grep -c 'xlink:href="/' <path-to-name>.svg   # must print 0
-```
-
-If the script exits with `Layout check failed:`, the images were still written, but the layout has defects. Do not deliver it: fix each listed problem using the table in step 7, re-run, and repeat until the check passes. That loop counts toward step 7's attempt limit.
+If it exits with `Layout check failed:`, the images were still written, but the layout has defects. Do not deliver it: fix each listed problem using the table in step 7, re-run, and repeat until the check passes. That loop counts toward step 7's attempt limit.
 
 For any other failure, show the full error output and diagnose — common causes are wrong import paths (check the icon name against `python3 -c "from diagrams.aws.compute import <Name>"`), missing dependencies, or a layout constraint that produces an empty graph.
 

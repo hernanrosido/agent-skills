@@ -2,6 +2,9 @@
 
 Open a pull request for the current branch, with a title and description built from its conventional-commit history. This skill only opens the PR: it never merges it. To merge it later, use {{PR_MERGE_REF}}.
 
+
+Run each command below as its own shell call: do not chain them with `&&`, `;` or `|`, and do not wrap them in `if` blocks. The permission rules match single commands, so a chain gets blocked.
+
 ## 1. Determine Branches
 
 ```bash

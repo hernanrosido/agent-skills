@@ -11,7 +11,7 @@ platforms:
       disable-model-invocation: false
       user-invokable: true
       argument-hint: <youtube-url> [output-file]
-      allowed-tools: Bash, Read, Write, Edit
+      allowed-tools: Read, Write, Edit, Bash(mktemp:*), Bash(wc:*), Bash(command -v:*), Bash(uvx yt-dlp@2026.12.12:*)
     variables:
       ARGUMENTS: Use `$ARGUMENTS`
   copilot: {}

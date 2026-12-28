@@ -4,18 +4,22 @@ common:
     description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script plus PNG and SVG images and visually checks the rendered PNG before delivering.
   variables:
     ARGUMENTS: Argument
+    SKILL_DIR: <skill-dir>
+    SKILL_DIR_NOTE: "\n`<skill-dir>` is the absolute path of the folder that holds this SKILL.md; substitute it in every command below.\n"
     VIEW_IMAGE: Open `<name>.png` with your file-viewing tool and inspect what was actually rendered. If this environment cannot display images, tell the user the visual check was skipped and run the checklist below against the script as a fallback.
 
 platforms:
   claude:
     frontmatter:
-      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script plus PNG and SVG images, visually checks the rendered PNG before delivering, and sets up a hook to auto-rebuild on edits. Use when asked to create, draw, or visualize an architecture or system diagram.
+      description: Create architecture diagrams from a description using the Python `diagrams` library. Generates a Python script plus PNG and SVG images, and visually checks the rendered PNG before delivering. Use when asked to create, draw, or visualize an architecture or system diagram.
       disable-model-invocation: false
       user-invokable: true
       argument-hint: "[img-folder]"
-      allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+      allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/render.py:*), Bash(python3 -c "import diagrams":*), Bash(which dot:*), Bash(mkdir:*)
     variables:
       ARGUMENTS: Argument (via `$ARGUMENTS`)
+      SKILL_DIR: ${CLAUDE_SKILL_DIR}
+      SKILL_DIR_NOTE: ""
       VIEW_IMAGE: Open `<name>.png` with the Read tool — it displays images — and inspect what was actually rendered.
   copilot: {}
   cursor: {}
