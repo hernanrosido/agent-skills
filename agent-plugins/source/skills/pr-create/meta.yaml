@@ -10,10 +10,10 @@ common:
 platforms:
   claude:
     frontmatter:
-      disable-model-invocation: false
+      disable-model-invocation: true
       user-invokable: true
       argument-hint: "[base-branch]"
-      allowed-tools: Bash
+      allowed-tools: Bash(git status:*), Bash(git branch:*), Bash(git fetch:*), Bash(git log:*), Bash(git push:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr create:*)
     variables:
       ARGUMENTS: Use `$ARGUMENTS`
       COMMIT_PUSH_REF: "`/agent-skills:commit-push`"

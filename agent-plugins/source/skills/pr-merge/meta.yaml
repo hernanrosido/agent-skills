@@ -9,10 +9,10 @@ common:
 platforms:
   claude:
     frontmatter:
-      disable-model-invocation: false
+      disable-model-invocation: true
       user-invokable: true
       argument-hint: "[pr-number-or-branch]"
-      allowed-tools: Bash
+      allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git checkout:*), Bash(git pull:*), Bash(git branch:*), Bash(git log:*), Bash(git push origin --delete:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh pr merge:*)
     variables:
       ARGUMENTS: Use `$ARGUMENTS`
       PR_CREATE_REF: "`/agent-skills:pr-create`"

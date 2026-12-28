@@ -11,7 +11,7 @@ platforms:
       disable-model-invocation: false
       user-invokable: true
       argument-hint: <source-folder>
-      allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+      allowed-tools: Read, Write, Edit, Glob, Grep
     variables:
       ARGUMENTS_SOURCE: provided via `$ARGUMENTS`
   copilot: {}

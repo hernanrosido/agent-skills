@@ -14,7 +14,7 @@ platforms:
       disable-model-invocation: false
       user-invokable: true
       argument-hint: "[what to draw] [output path]"
-      allowed-tools: Read, Write, Edit, Bash
+      allowed-tools: Read, Write, Edit, Bash(python3:*), Bash(mkdir:*)
     variables:
       SKILL_DIR: ${CLAUDE_SKILL_DIR}
       SKILL_DIR_NOTE: ""

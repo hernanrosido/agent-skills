@@ -7,9 +7,9 @@ platforms:
   claude:
     frontmatter:
       description: Commit and push changes using conventional commits with hyper-summarized messages. Use when asked to commit, push or save changes to git.
-      disable-model-invocation: false
+      disable-model-invocation: true
       user-invokable: true
-      allowed-tools: Bash
+      allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git ls-files:*), Bash(git switch:*), Bash(git add:*), Bash(git restore --staged:*), Bash(git commit:*), Bash(git push:*), Bash(gitleaks:*)
   copilot: {}
   cursor: {}
   opencode:

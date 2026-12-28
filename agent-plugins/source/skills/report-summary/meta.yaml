@@ -12,7 +12,7 @@ platforms:
       disable-model-invocation: false
       user-invokable: true
       argument-hint: <url-or-path> [output-file]
-      allowed-tools: Bash, Read, Write, Edit, WebFetch, mcp__plugin_agent-skills_markitdown__convert_to_markdown
+      allowed-tools: Read, Write, Edit, Bash(mktemp:*), Bash(wc:*), mcp__plugin_agent-skills_markitdown__convert_to_markdown
     variables:
       ARGUMENTS: Use `$ARGUMENTS`
       MCP_TOOL: "`mcp__plugin_agent-skills_markitdown__convert_to_markdown`"

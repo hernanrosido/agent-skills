@@ -1,0 +1,37 @@
+# MCP servers bundled with the Agent Skills plugin: the source of truth for every platform's
+# MCP config file. build.py writes them (do not edit the generated files):
+#   claude   → agent-plugins/claude/agent-skills/.mcp.json
+#   copilot  → agent-plugins/copilot/agent-skills/.mcp.json
+#   cursor   → agent-plugins/cursor/agent-skills/mcp.json
+#   opencode → agent-plugins/opencode/agent-skills/opencode.json
+#
+# Same shape as a skill's meta.yaml: per server, `common` holds the keys every
+# platform shares and `platforms.<name>` adds or overrides keys (platform keys win).
+# Every server is built for all four platforms:
+#   claude, cursor  no keys of their own: omit them unless a server needs one
+#   copilot         must set `type` and `tools`
+#   opencode        must set `type` and `enabled`
+# The build fails if a required key is missing. Write `command` and `args`
+# separately: build.py joins them into one list for OpenCode, which expects
+# `command` as an array.
+
+servers:
+  markitdown:
+    common:
+      command: uvx
+      # Pinned versions (see "Pinned versions" in agent-plugins/README.md).
+      # azure-ai-contentunderstanding is a pre-release that markitdown 0.1.10 requires;
+      # uv only accepts it when it is pinned explicitly.
+      args:
+        - --with
+        - markitdown[all]==0.1.10
+        - --with
+        - azure-ai-contentunderstanding==1.2.0b3
+        - markitdown-mcp==0.0.1a9
+    platforms:
+      copilot:
+        type: stdio
+        tools: ["*"]
+      opencode:
+        type: local
+        enabled: true
