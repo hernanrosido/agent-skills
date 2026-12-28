@@ -135,6 +135,12 @@ claude --plugin-dir ./agent-plugins/claude/agent-skills
 
 Invoke skills with `/agent-skills:<skill-name>` (e.g. `/agent-skills:commit-push`).
 
+### Tests
+
+- `tests/` (pytest, run in CI by `.github/workflows/test-skills.yml`): build output, the security policy of every skill, MCP generation and `render.py`. Run with `uv run --no-project --with pytest==9.2.0 --with pyyaml==6.0.5 python -m pytest tests`. When a skill changes what it is allowed to do, update the policy groups in `tests/conftest.py` (`REMOTE_SKILLS`, `UNTRUSTED_SKILLS`, `STAGING_SKILLS`) instead of weakening a test.
+- `tests/agent/run_scenarios.py`: agent behavior scenarios with the real Claude CLI against the plugin built from source. Run them after changing a skill's permissions or instructions; they cost API usage and are not run in CI.
+- Both build into a temporary copy, never into the platform directories. Never commit secret-shaped strings in tests: the scenarios generate them at run time, and the CI secret scan covers the whole history.
+
 ## Commit style
 
 Conventional Commits with hyper-summarized subject lines (5-10 words max). See `agent-plugins/source/skills/commit-push/SKILL.md` for the full format. Key rules: lowercase imperative verb, no trailing period, no co-authors.

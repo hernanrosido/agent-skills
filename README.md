@@ -13,6 +13,7 @@ Skills are written once in [agent-plugins/source/](agent-plugins/source/) and a 
 - [Install](#install)
 - [Repository structure](#repository-structure)
 - [CI/CD](#cicd)
+- [Testing](#testing)
 - [Contributing](#contributing)
 
 ## Skills
@@ -56,13 +57,16 @@ agent-skills/
 ├── .claude-plugin/marketplace.json   # Claude Code / Copilot marketplace catalog (hernanrosido)
 ├── .github/
 │   ├── plugin/marketplace.json       # Symlink to the catalog above
-│   └── workflows/build-skills.yml    # Builds the platform skills and bumps the version
+│   └── workflows/
+│       ├── build-skills.yml          # Builds the platform skills and bumps the version
+│       └── test-skills.yml           # Tests, workflow lint and secret scan on every PR
 ├── agent-plugins/                    # See agent-plugins/README.md
 │   ├── source/                       # Skill source of truth + build.py
 │   ├── claude/agent-skills/
 │   ├── copilot/agent-skills/
 │   ├── cursor/agent-skills/
 │   └── opencode/agent-skills/
+├── tests/                            # pytest suite; tests/agent/ holds the agent scenarios
 └── README.md
 ```
 
@@ -73,6 +77,24 @@ The marketplace catalog stays at the repository root because Claude Code and Cop
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
 | [Build skills](.github/workflows/build-skills.yml) | Push to `main` touching `agent-plugins/source/**`, or manual | Builds every skill for every platform, bumps the plugin minor version when the output changes, and commits the result |
+| [Test skills](.github/workflows/test-skills.yml) | Pull requests and pushes to `main` touching the skill source, `tests/` or workflows, or manual | Runs the pytest suite, `actionlint`, `zizmor` and a `gitleaks` scan of the full history |
+
+## Testing
+
+Two layers, both building into a temporary copy so the generated files in the working tree are never touched:
+
+| Layer | What it checks | Runs |
+|-------|----------------|------|
+| [tests/](tests/) (pytest) | The build (every skill for every platform, valid frontmatter, deterministic output), the security policy of every skill (remote skills user-invoked only, no unscoped `Bash`, untrusted-content rule, no `git add -A`, secret scan before commit, no hooks, every dependency pinned), the MCP config generation and validation, and `render.py` | In CI on every pull request, with `actionlint`, `zizmor` and a `gitleaks` scan of the full history |
+| [tests/agent/](tests/agent/) (scenarios) | What the agent actually does with the built plugin: plain "commit and push" starts no remote skill, `commit-push` pushes with pre-approved commands only, a planted `.env` and token stop the commit, hidden instructions in a document are ignored and flagged, an unlisted command is denied, `arch-diagram` renders without writing hooks | Locally, before changing a skill's permissions or instructions (needs an authenticated Claude CLI and costs API usage) |
+
+```bash
+uv run --no-project --with pytest==9.2.0 --with pyyaml==6.0.5 python -m pytest tests      # deterministic suite
+uv run --no-project --with pyyaml==6.0.5 python3 tests/agent/run_scenarios.py              # all agent scenarios
+uv run --no-project --with pyyaml==6.0.5 python3 tests/agent/run_scenarios.py secrets --model haiku
+```
+
+Each security fix has a test that fails if the fix is undone; the scenarios were checked the same way against a weakened build.
 
 ## Contributing
 
